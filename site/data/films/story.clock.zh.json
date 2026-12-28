@@ -1,0 +1,336 @@
+{
+ "id": "story.zh",
+ "film": "story",
+ "lang": "zh",
+ "provisional": false,
+ "scriptSha256": "39915207d6e17e738d4507cff997385b92e92097d34ee524c8abc0855768de26",
+ "kind": "music",
+ "music": "wenever",
+ "rule": {
+  "zhBase": 0.8,
+  "zhRate": 4.5,
+  "enBase": 0.8,
+  "enRate": 15,
+  "minLine": 2,
+  "tail": 0.8,
+  "lastTail": 2.5,
+  "lead": 0.6
+ },
+ "duration": 189.823,
+ "segments": [
+  {
+   "id": "s01",
+   "chapter": "00",
+   "start": 0,
+   "end": 8.922,
+   "sceneEnd": 10.75,
+   "lines": [
+    {
+     "start": 0.4,
+     "end": 3.9
+    },
+    {
+     "start": 3.9,
+     "end": 8.922
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "chapter": "00",
+   "start": 10.75,
+   "end": 15.55,
+   "sceneEnd": 17.41,
+   "lines": [
+    {
+     "start": 11.05,
+     "end": 15.55
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "chapter": "01",
+   "start": 17.41,
+   "end": 29.532,
+   "sceneEnd": 32.03,
+   "lines": [
+    {
+     "start": 17.71,
+     "end": 22.621
+    },
+    {
+     "start": 22.621,
+     "end": 26.532
+    },
+    {
+     "start": 26.532,
+     "end": 29.532
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "chapter": "01",
+   "start": 32.03,
+   "end": 38.33,
+   "sceneEnd": 40.6,
+   "lines": [
+    {
+     "start": 32.33,
+     "end": 38.33
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "chapter": "01",
+   "start": 40.6,
+   "end": 48.2,
+   "sceneEnd": 49.06,
+   "lines": [
+    {
+     "start": 40.9,
+     "end": 44.7
+    },
+    {
+     "start": 44.7,
+     "end": 48.2
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "chapter": "01",
+   "start": 49.06,
+   "end": 52.86,
+   "sceneEnd": 53.3,
+   "lines": [
+    {
+     "start": 49.36,
+     "end": 52.86
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "chapter": "02",
+   "start": 53.3,
+   "end": 62.467,
+   "sceneEnd": 63.15,
+   "lines": [
+    {
+     "start": 53.6,
+     "end": 56.4
+    },
+    {
+     "start": 56.4,
+     "end": 59
+    },
+    {
+     "start": 59,
+     "end": 62.467
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "chapter": "02",
+   "start": 63.15,
+   "end": 67.45,
+   "sceneEnd": 68.2,
+   "lines": [
+    {
+     "start": 63.45,
+     "end": 65.45
+    },
+    {
+     "start": 65.45,
+     "end": 67.45
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "chapter": "03",
+   "start": 68.2,
+   "end": 77.544,
+   "sceneEnd": 80.16,
+   "lines": [
+    {
+     "start": 68.5,
+     "end": 71.744
+    },
+    {
+     "start": 71.744,
+     "end": 74.544
+    },
+    {
+     "start": 74.544,
+     "end": 77.544
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "chapter": "03",
+   "start": 80.16,
+   "end": 89.36,
+   "sceneEnd": 97.19,
+   "lines": [
+    {
+     "start": 80.46,
+     "end": 82.86
+    },
+    {
+     "start": 82.86,
+     "end": 85.86
+    },
+    {
+     "start": 85.86,
+     "end": 89.36
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "chapter": "04",
+   "start": 97.19,
+   "end": 102.29,
+   "sceneEnd": 102.5,
+   "lines": [
+    {
+     "start": 97.49,
+     "end": 99.69
+    },
+    {
+     "start": 99.69,
+     "end": 102.29
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "chapter": "04",
+   "start": 102.5,
+   "end": 115.289,
+   "sceneEnd": 119.27,
+   "lines": [
+    {
+     "start": 102.8,
+     "end": 107.156
+    },
+    {
+     "start": 107.156,
+     "end": 111.289
+    },
+    {
+     "start": 111.289,
+     "end": 115.289
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "chapter": "04",
+   "start": 119.27,
+   "end": 127.07,
+   "sceneEnd": 134.16,
+   "lines": [
+    {
+     "start": 119.57,
+     "end": 123.07
+    },
+    {
+     "start": 123.07,
+     "end": 127.07
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "chapter": "05",
+   "start": 134.16,
+   "end": 154.971,
+   "sceneEnd": 170.6,
+   "lines": [
+    {
+     "start": 134.46,
+     "end": 137.96
+    },
+    {
+     "start": 137.96,
+     "end": 141.16
+    },
+    {
+     "start": 141.16,
+     "end": 145.071
+    },
+    {
+     "start": 145.071,
+     "end": 148.271
+    },
+    {
+     "start": 148.271,
+     "end": 151.471
+    },
+    {
+     "start": 151.471,
+     "end": 154.971
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "chapter": "05",
+   "start": 170.6,
+   "end": 180.2,
+   "sceneEnd": 189.823,
+   "lines": [
+    {
+     "start": 170.9,
+     "end": 174.4
+    },
+    {
+     "start": 174.4,
+     "end": 180.2
+    }
+   ]
+  }
+ ],
+ "violations": [],
+ "track": {
+  "title": "We Never (Remix)（若如初见）",
+  "artist": "Hi Noise / 秋成",
+  "sections": {
+   "intro_end": 10.75,
+   "groove": 17.41,
+   "roll": 32.03,
+   "lock": 34.17,
+   "fill1": 49.06,
+   "fill1_end": 51.18,
+   "accent": 63.15,
+   "fill2": 66.08,
+   "fill2_end": 68.2,
+   "phrase": 80.16,
+   "phrase_end": 85.22,
+   "breath": 97.19,
+   "reentry": 102.5,
+   "fill3": 117.14,
+   "fill3_end": 119.27,
+   "fill4": 134.16,
+   "outro": 136.16,
+   "quiet": 170.6,
+   "end": 189.82
+  },
+  "hits": [
+   32.034,
+   32.303,
+   32.832,
+   33.101,
+   33.361,
+   33.63,
+   33.9
+  ]
+ }
+}

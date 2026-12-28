@@ -1,0 +1,266 @@
+{
+ "id": "advanced",
+ "kind": "reading",
+ "title": {
+  "zh": "进阶 · 边界、反例与局限",
+  "en": "Advanced · Boundaries, counterexamples, limits"
+ },
+ "chapters": {
+  "01": {
+   "zh": "约定",
+   "en": "Conventions"
+  },
+  "02": {
+   "zh": "反例",
+   "en": "Counterexamples"
+  },
+  "03": {
+   "zh": "更大的例子",
+   "en": "A larger example"
+  },
+  "04": {
+   "zh": "源代码与局限",
+   "en": "Source code and limits"
+  }
+ },
+ "cues": [
+  {
+   "id": "a01",
+   "scene": "direction",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "方向与大小写",
+    "en": "Direction and case"
+   },
+   "lines": [
+    {
+     "zh": "查表方向是 版图 id → 原理图名。写反后，6 项全部是“未知”。",
+     "en": "Lookup goes layout id → schematic name. Reversed, all 6 entries are unknown.",
+     "speak_zh": "查表方向是 版图 id 对应 原理图名。写反后，6 项全部是“未知”。",
+     "speak_en": "Lookup goes layout id to schematic name. Reversed, all 6 entries are unknown."
+    },
+    {
+     "zh": "标识符区分大小写：net_A 是未知名字，而 net_a 变成了未绑定。",
+     "en": "Identifiers are case-sensitive: net_A is an unknown name, and net_a becomes unbound.",
+     "speak_zh": "标识符区分大小写：net A 是未知名字，而 net a 变成了未绑定。",
+     "speak_en": "Identifiers are case-sensitive: net A is an unknown name, and net a becomes unbound."
+    },
+    {
+     "zh": "未知是错误（写了不存在的名字）；未绑定是缺项（存在的名字没有项）。",
+     "en": "Unknown is an error (a name that does not exist); unbound is a gap (an existing name with no entry)."
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "scene": "order",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "排序的含义",
+    "en": "What sorting means"
+   },
+   "lines": [
+    {
+     "zh": "同一张表换个书写顺序：排序后的对与结论完全相同。",
+     "en": "The same table written in another order: the sorted pairs and the verdict are identical."
+    },
+    {
+     "zh": "顺序按 Unicode 码点：net_vdd < net_vss < net_y。",
+     "en": "Order is by Unicode code point: net_vdd < net_vss < net_y.",
+     "speak_zh": "顺序按 Unicode 码点：net vdd < net vss < net y。",
+     "speak_en": "Order is by Unicode code point: net vdd < net vss < net y."
+    },
+    {
+     "zh": "排序只为稳定显示；电学含义不随顺序改变。",
+     "en": "Sorting is only for a stable display; electrical meaning does not depend on order."
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "scene": "swap",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "完整 ≠ 正确",
+    "en": "Complete ≠ correct"
+   },
+   "lines": [
+    {
+     "zh": "net_a → y，net_y → a：表完整、一对一、类型也都对。",
+     "en": "net_a → y, net_y → a: the table is complete, one-to-one and type-correct.",
+     "speak_zh": "net a 对应 y，net y 对应 a：表完整、一对一、类型也都对。",
+     "speak_en": "net a to y, net y to a: the table is complete, one-to-one and type-correct."
+    },
+    {
+     "zh": "可端子核对发现 4 处不一致：两个栅极、两个漏极。",
+     "en": "Yet the terminal check finds 4 mismatches: both gates and both drains."
+    },
+    {
+     "zh": "覆盖和一对一只是必要条件，不能代替逐个端子的比较。",
+     "en": "Coverage and one-to-one are necessary, not a substitute for comparing every terminal."
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "scene": "dsswap",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "标签固定的代价",
+    "en": "The price of fixed labels"
+   },
+   "lines": [
+    {
+     "zh": "提取时把 X0 的 D、S 标反：D = net_vss，S = net_y。",
+     "en": "Extraction labels X0's D and S the other way: D = net_vss, S = net_y.",
+     "speak_zh": "提取时把 X0 的 D、S 标反：D = net vss，S = net y。",
+     "speak_en": "Extraction labels X0's D and S the other way: D = net vss, S = net y."
+    },
+    {
+     "zh": "MOS 的漏极和源极在电学上通常可以互换，但本模型按固定标签比较：报 2 处不一致。",
+     "en": "A MOS drain and source are usually interchangeable electrically, but this model compares fixed labels: 2 mismatches."
+    },
+    {
+     "zh": "这是模型的局限，不是电路错误；真实 LVS 会声明可交换的引脚。",
+     "en": "That is a limit of the model, not a circuit error; a real LVS declares swappable pins."
+    }
+   ]
+  },
+  {
+   "id": "a05",
+   "scene": "nand",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "NAND2：12 个端子",
+    "en": "NAND2: 12 terminals"
+   },
+   "lines": [
+    {
+     "zh": "更大的例子：4 个器件，6 个网络，其中 n1 是两个 NMOS 之间的内部节点。",
+     "en": "A larger example: 4 devices and 6 nets, where n1 is the internal node between the two NMOS."
+    },
+    {
+     "zh": "版图网络名 net_1 … net_6 与原理图名毫无关系：只能靠表。",
+     "en": "The layout net names net_1 … net_6 have nothing to do with the schematic names: only the table connects them.",
+     "speak_zh": "版图网络名 net 1 … net 6 与原理图名毫无关系：只能靠表。",
+     "speak_en": "The layout net names net 1 … net 6 have nothing to do with the schematic names: only the table connects them."
+    },
+    {
+     "zh": "12 个端子全部一致；这个结果由独立的 Python 实现复核。",
+     "en": "All 12 terminals match; an independent Python implementation confirms it."
+    }
+   ]
+  },
+  {
+   "id": "a06",
+   "scene": "nandswap",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "器件绑反",
+    "en": "Devices crossed"
+   },
+   "lines": [
+    {
+     "zh": "把两个 PMOS 绑反：X2 → mpb，X3 → mpa。类型相同，表也完整。",
+     "en": "Cross the two PMOS: X2 → mpb, X3 → mpa. The types agree and the table is complete.",
+     "speak_zh": "把两个 PMOS 绑反：X2 对应 mpb，X3 对应 mpa。类型相同，表也完整。",
+     "speak_en": "Cross the two PMOS: X2 to mpb, X3 to mpa. The types agree and the table is complete."
+    },
+    {
+     "zh": "漏极、源极都接 y 和 vdd，看不出问题；只有两个栅极不一致。",
+     "en": "Drains and sources are all on y and vdd, so nothing shows there; only the two gates disagree."
+    },
+    {
+     "zh": "器件映射和网络映射必须一起正确，端子比较才会全部一致。",
+     "en": "The device map and the net map must both be right for every terminal to agree."
+    }
+   ]
+  },
+  {
+   "id": "a07",
+   "scene": "audit",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "源代码审计",
+    "en": "Source code audit"
+   },
+   "lines": [
+    {
+     "zh": "源 pin_binding 先深拷贝整个设计，再复制两张表：成本 O(S + D + B)，外加排序。",
+     "en": "The source pin_binding deep-copies the whole design, then copies both maps: O(S + D + B) plus the sort.",
+     "speak_zh": "源 pin binding 先深拷贝整个设计，再复制两张表：成本 O S 加 D 加 B，外加排序。",
+     "speak_en": "The source pin binding deep-copies the whole design, then copies both maps: order S plus D plus B plus the sort."
+    },
+    {
+     "zh": "下游的 match_devices 遇到未知 id 会直接抛出 KeyError；本课改为报告验证错误。",
+     "en": "Downstream, match_devices raises a KeyError on an unknown id; this lesson reports a validation error instead.",
+     "speak_zh": "下游的 match devices 遇到未知 id 会直接抛出 KeyError；本课改为报告验证错误。",
+     "speak_en": "Downstream, match devices raises a KeyError on an unknown id; this lesson reports a validation error instead."
+    },
+    {
+     "zh": "源 lvs_compare 的 matched_net_count 把表里所有存在的网络都算上：错表也报 4。",
+     "en": "The source lvs_compare's matched_net_count counts every bound net that exists: it reports 4 even for the wrong table.",
+     "speak_zh": "源 lvs compare 的 matched net count 把表里所有存在的网络都算上：错表也报 4。",
+     "speak_en": "The source lvs compare's matched net count counts every bound net that exists: it reports 4 even for the wrong table."
+    }
+   ]
+  },
+  {
+   "id": "a08",
+   "scene": "edges",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "空表与草稿",
+    "en": "Empty tables and drafts"
+   },
+   "lines": [
+    {
+     "zh": "空表：0 个器件对、0 个网络对。不会自动推断出一张表。",
+     "en": "Empty tables: 0 device pairs and 0 net pairs. No table is inferred."
+    },
+    {
+     "zh": "只绑了 X0 和 net_a 的草稿：中间状态，结论是“不完整”，绝不显示通过。",
+     "en": "A draft with only X0 and net_a: an intermediate state, verdict incomplete, never shown as a pass.",
+     "speak_zh": "只绑了 X0 和 net a 的草稿：中间状态，结论是“不完整”，绝不显示通过。",
+     "speak_en": "A draft with only X0 and net a: an intermediate state, verdict incomplete, never shown as a pass."
+    },
+    {
+     "zh": "缺项只给“不完整”；只要有一项错误，结论就是“失败”。",
+     "en": "Gaps alone give incomplete; a single error makes the verdict fail."
+    }
+   ]
+  },
+  {
+   "id": "a09",
+   "scene": "limits",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "完整 LVS 还要做什么",
+    "en": "What a full LVS adds"
+   },
+   "lines": [
+    {
+     "zh": "从多边形提取器件和网络：本课的版图已经标注好，不是提取。",
+     "en": "Extracting devices and nets from polygons: this lesson's layout is already annotated, not extracted."
+    },
+    {
+     "zh": "自动寻找对应关系：图匹配、对称性、并联器件合并、层次结构。",
+     "en": "Finding the correspondence automatically: graph matching, symmetry, merging parallel devices, hierarchy."
+    },
+    {
+     "zh": "网络别名、全局大小写规则、可交换引脚：都需要另外声明的模型。",
+     "en": "Net aliases, global case rules, swappable pins: each needs a separately declared model."
+    }
+   ]
+  }
+ ]
+}

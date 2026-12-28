@@ -1,0 +1,253 @@
+{
+  "scope": "Selected inspected Python pin_binding function only; no browser execution",
+  "cases": [
+    {
+      "name": "source-tiny",
+      "result": {
+        "devices": {
+          "X0": "mn1",
+          "X1": "mp1"
+        },
+        "nets": {
+          "net_a": "a",
+          "net_y": "y",
+          "net_vss": "vss",
+          "net_vdd": "vdd"
+        },
+        "device_pairs": [
+          [
+            "X0",
+            "mn1"
+          ],
+          [
+            "X1",
+            "mp1"
+          ]
+        ],
+        "net_pairs": [
+          [
+            "net_a",
+            "a"
+          ],
+          [
+            "net_vdd",
+            "vdd"
+          ],
+          [
+            "net_vss",
+            "vss"
+          ],
+          [
+            "net_y",
+            "y"
+          ]
+        ],
+        "device_count": 2,
+        "net_count": 4
+      },
+      "observation": "Supplied mapping copied and sorted; no inference or semantic validation",
+      "passed": true
+    },
+    {
+      "name": "wrong-net-target",
+      "result": {
+        "devices": {
+          "X0": "mn1",
+          "X1": "mp1"
+        },
+        "nets": {
+          "net_a": "a",
+          "net_y": "a",
+          "net_vss": "vss",
+          "net_vdd": "vdd"
+        },
+        "device_pairs": [
+          [
+            "X0",
+            "mn1"
+          ],
+          [
+            "X1",
+            "mp1"
+          ]
+        ],
+        "net_pairs": [
+          [
+            "net_a",
+            "a"
+          ],
+          [
+            "net_vdd",
+            "vdd"
+          ],
+          [
+            "net_vss",
+            "vss"
+          ],
+          [
+            "net_y",
+            "a"
+          ]
+        ],
+        "device_count": 2,
+        "net_count": 4
+      },
+      "observation": "Supplied mapping copied and sorted; no inference or semantic validation",
+      "passed": true
+    },
+    {
+      "name": "duplicate-target",
+      "result": {
+        "devices": {
+          "X0": "mn1",
+          "X1": "mp1"
+        },
+        "nets": {
+          "net_a": "a",
+          "net_y": "y",
+          "net_vss": "vss",
+          "net_vdd": "vss"
+        },
+        "device_pairs": [
+          [
+            "X0",
+            "mn1"
+          ],
+          [
+            "X1",
+            "mp1"
+          ]
+        ],
+        "net_pairs": [
+          [
+            "net_a",
+            "a"
+          ],
+          [
+            "net_vdd",
+            "vss"
+          ],
+          [
+            "net_vss",
+            "vss"
+          ],
+          [
+            "net_y",
+            "y"
+          ]
+        ],
+        "device_count": 2,
+        "net_count": 4
+      },
+      "observation": "Supplied mapping copied and sorted; no inference or semantic validation",
+      "passed": true
+    },
+    {
+      "name": "missing-supply",
+      "result": {
+        "devices": {
+          "X0": "mn1",
+          "X1": "mp1"
+        },
+        "nets": {
+          "net_a": "a",
+          "net_y": "y",
+          "net_vss": "vss"
+        },
+        "device_pairs": [
+          [
+            "X0",
+            "mn1"
+          ],
+          [
+            "X1",
+            "mp1"
+          ]
+        ],
+        "net_pairs": [
+          [
+            "net_a",
+            "a"
+          ],
+          [
+            "net_vss",
+            "vss"
+          ],
+          [
+            "net_y",
+            "y"
+          ]
+        ],
+        "device_count": 2,
+        "net_count": 3
+      },
+      "observation": "Supplied mapping copied and sorted; no inference or semantic validation",
+      "passed": true
+    },
+    {
+      "name": "unknown-device-target",
+      "result": {
+        "devices": {
+          "X0": "not_a_device",
+          "X1": "mp1"
+        },
+        "nets": {
+          "net_a": "a",
+          "net_y": "y",
+          "net_vss": "vss",
+          "net_vdd": "vdd"
+        },
+        "device_pairs": [
+          [
+            "X0",
+            "not_a_device"
+          ],
+          [
+            "X1",
+            "mp1"
+          ]
+        ],
+        "net_pairs": [
+          [
+            "net_a",
+            "a"
+          ],
+          [
+            "net_vdd",
+            "vdd"
+          ],
+          [
+            "net_vss",
+            "vss"
+          ],
+          [
+            "net_y",
+            "y"
+          ]
+        ],
+        "device_count": 2,
+        "net_count": 4
+      },
+      "observation": "Supplied mapping copied and sorted; no inference or semantic validation",
+      "passed": true
+    },
+    {
+      "name": "empty-binding",
+      "result": {
+        "devices": {},
+        "nets": {},
+        "device_pairs": [],
+        "net_pairs": [],
+        "device_count": 0,
+        "net_count": 0
+      },
+      "observation": "Supplied mapping copied and sorted; no inference or semantic validation",
+      "passed": true
+    }
+  ],
+  "count": 6,
+  "observations": [
+    "source binding function copies supplied tables; does not discover a mapping, validate its endpoints, or prove equivalence.",
+    "Do not confuse sorted copied mapping with graph matching or full LVS."
+  ]
+}

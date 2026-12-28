@@ -1,0 +1,154 @@
+WEBVTT
+
+k01-1
+00:00:00.600 --> 00:00:04.250
+This lesson: pin and name binding in LVS.
+
+k01-2
+00:00:04.250 --> 00:00:10.200
+First what the source algorithm actually does, then what else it takes to check a binding table.
+
+k02-1
+00:00:11.000 --> 00:00:25.150
+LVS compares a layout with its schematic. The extracted layout has its own names: devices X0 and X1, nets net_a, net_y, net_vss and net_vdd.
+
+k02-2
+00:00:25.150 --> 00:00:33.900
+In the schematic the same things are called mn1 and mp1, and a, y, vss and vdd.
+
+k02-3
+00:00:33.900 --> 00:00:38.450
+To compare terminal by terminal, we first need to know what corresponds to what.
+
+k03-1
+00:00:39.250 --> 00:00:48.300
+Input: a binding table that is already supplied, with a device map and a net map, pointing from layout id to schematic name.
+
+k03-2
+00:00:48.300 --> 00:00:54.750
+Output: copies of both maps, their pairs sorted by key, and two counts.
+
+k03-3
+00:00:54.750 --> 00:01:00.800
+It infers no correspondence, recognises no geometry, and proves no equivalence.
+
+k04-1
+00:01:01.600 --> 00:01:08.250
+Step one, copy the device map: X0 → mn1, X1 → mp1.
+
+k04-2
+00:01:08.250 --> 00:01:17.300
+Step two, copy the net map: four entries, including both supplies, net_vss and net_vdd.
+
+k05-1
+00:01:18.100 --> 00:01:27.450
+Step three, sort by key. net_vdd comes before net_vss, because d comes before s.
+
+k05-2
+00:01:27.450 --> 00:01:32.100
+Sorting changes the display order only, never what an entry means.
+
+k05-3
+00:01:32.100 --> 00:01:38.450
+Result: 2 device pairs and 4 net pairs. That is everything the source algorithm does.
+
+k06-1
+00:01:39.250 --> 00:01:43.500
+Write a for net_y by mistake, and the core still returns 4 net pairs.
+
+k06-2
+00:01:43.500 --> 00:01:48.450
+So the count 4, by itself, says nothing about whether the table is right.
+
+k07-1
+00:01:49.250 --> 00:01:57.800
+The teaching extension first builds four sets once: layout devices, schematic devices, layout nets and schematic nets.
+
+k07-2
+00:01:57.800 --> 00:02:04.950
+Then each entry: does the key exist? Does the value exist? Is the value already taken by another entry?
+
+k07-3
+00:02:04.950 --> 00:02:10.600
+Finally coverage: every layout id has an entry and every schematic name is hit.
+
+k08-1
+00:02:11.400 --> 00:02:22.550
+Then every terminal. X0's gate is on net_a; the table gives a; mn1's gate in the schematic is a: a match.
+
+k08-2
+00:02:22.550 --> 00:02:30.500
+X0's drain net_y gives y and its source net_vss gives vss, both matching mn1.
+
+k08-3
+00:02:30.500 --> 00:02:38.750
+X1 the same three, including the supply net_vdd, which gives vdd. Six terminals, all matching.
+
+k09-1
+00:02:39.550 --> 00:02:47.700
+Here is the full execution table: one row per terminal, with the layout net, the lookup result and the schematic expectation.
+
+k09-2
+00:02:47.700 --> 00:02:55.550
+Device types are compared first: nmos with nmos, pmos with pmos, and only then the pins.
+
+k10-1
+00:02:56.350 --> 00:03:04.500
+Back to the wrong table, net_y → a. Validation reports first: a is taken twice, and y is never hit.
+
+k10-2
+00:03:04.500 --> 00:03:13.150
+The terminal check finds mismatches at X0.D and X1.D: the table gives a, the schematic expects y.
+
+k11-1
+00:03:13.950 --> 00:03:22.800
+Leave out net_vdd: X1's source finds nothing, it is unbound, and the verdict is incomplete, not a pass.
+
+k11-2
+00:03:22.800 --> 00:03:29.850
+Bind X0 to mp1: an nmos against a pmos, the types differ, and that pair's pins are skipped.
+
+k11-3
+00:03:29.850 --> 00:03:36.000
+Point both layout devices at mn1: that breaks this example's one-to-one rule.
+
+k12-1
+00:03:36.800 --> 00:03:42.850
+Pseudocode lines one to six are the core: read, copy, sort, return.
+
+k12-2
+00:03:42.850 --> 00:03:48.600
+Lines seven to nine build the sets, check each entry and check coverage.
+
+k12-3
+00:03:48.600 --> 00:03:54.650
+Lines ten to twelve compare the types and every pin, and line thirteen gives the verdict.
+
+k13-1
+00:03:55.450 --> 00:04:05.500
+Each terminal is compared exactly once; unknown names, duplicates, gaps and type errors are reported separately and never hide each other.
+
+k13-2
+00:04:05.500 --> 00:04:14.150
+A pass only says that, in this model, the table makes every terminal's names agree. It is not a full LVS equivalence proof.
+
+k14-1
+00:04:14.950 --> 00:04:26.100
+The core copy is O(D + B), the sort O(D log D + B log B); the source code also deep-copies the whole design, O(S).
+
+k14-2
+00:04:26.100 --> 00:04:37.050
+The extension builds its sets once, O(S); each lookup is then expected O(1), so all entries and terminals cost O(D + B + T).
+
+k14-3
+00:04:37.050 --> 00:04:42.000
+Drawing, logging and animation are not part of the algorithm's complexity.
+
+k15-1
+00:04:42.800 --> 00:04:50.250
+The core only copies and sorts a table that already exists; it never notices a wrong name and never fills a gap.
+
+k15-2
+00:04:50.250 --> 00:04:58.800
+To trust the table, validate names, coverage and types, then check every terminal. Try it yourself in the lab.
+

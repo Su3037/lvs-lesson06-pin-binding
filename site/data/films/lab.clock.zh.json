@@ -1,0 +1,169 @@
+{
+ "id": "lab.zh",
+ "film": "lab",
+ "lang": "zh",
+ "provisional": false,
+ "scriptSha256": "8ab35c0b7fb0799a22bbc7984ae37248f812deca446c54a4a952a9a5114d2c2f",
+ "kind": "voice",
+ "rule": {
+  "pause": 0.55,
+  "offset": 0.2,
+  "minLine": 1.6,
+  "lead": 0.6,
+  "tail": 0.8,
+  "lastTail": 2.5
+ },
+ "duration": 85.05,
+ "segments": [
+  {
+   "id": "w01",
+   "chapter": "01",
+   "start": 0,
+   "end": 8.25,
+   "sceneEnd": 9.05,
+   "lines": [
+    {
+     "start": 0.6,
+     "end": 8.25,
+     "voice": "media-source/voice/lab-w01-1-zh.m4a",
+     "voiceAt": 0.8,
+     "voiceDuration": 7.1
+    }
+   ]
+  },
+  {
+   "id": "w02",
+   "chapter": "01",
+   "start": 9.05,
+   "end": 16.1,
+   "sceneEnd": 16.9,
+   "lines": [
+    {
+     "start": 9.05,
+     "end": 16.1,
+     "voice": "media-source/voice/lab-w02-1-zh.m4a",
+     "voiceAt": 9.25,
+     "voiceDuration": 6.5
+    }
+   ]
+  },
+  {
+   "id": "w03",
+   "chapter": "02",
+   "start": 16.9,
+   "end": 23.25,
+   "sceneEnd": 24.05,
+   "lines": [
+    {
+     "start": 16.9,
+     "end": 23.25,
+     "voice": "media-source/voice/lab-w03-1-zh.m4a",
+     "voiceAt": 17.1,
+     "voiceDuration": 5.8
+    }
+   ]
+  },
+  {
+   "id": "w04",
+   "chapter": "02",
+   "start": 24.05,
+   "end": 32,
+   "sceneEnd": 32.8,
+   "lines": [
+    {
+     "start": 24.05,
+     "end": 32,
+     "voice": "media-source/voice/lab-w04-1-zh.m4a",
+     "voiceAt": 24.25,
+     "voiceDuration": 7.4
+    }
+   ]
+  },
+  {
+   "id": "w05",
+   "chapter": "03",
+   "start": 32.8,
+   "end": 45.25,
+   "sceneEnd": 46.05,
+   "lines": [
+    {
+     "start": 32.8,
+     "end": 45.25,
+     "voice": "media-source/voice/lab-w05-1-zh.m4a",
+     "voiceAt": 33,
+     "voiceDuration": 11.9
+    }
+   ]
+  },
+  {
+   "id": "w06",
+   "chapter": "03",
+   "start": 46.05,
+   "end": 54.4,
+   "sceneEnd": 55.2,
+   "lines": [
+    {
+     "start": 46.05,
+     "end": 54.4,
+     "voice": "media-source/voice/lab-w06-1-zh.m4a",
+     "voiceAt": 46.25,
+     "voiceDuration": 7.8
+    }
+   ]
+  },
+  {
+   "id": "w07",
+   "chapter": "03",
+   "start": 55.2,
+   "end": 62.25,
+   "sceneEnd": 63.05,
+   "lines": [
+    {
+     "start": 55.2,
+     "end": 62.25,
+     "voice": "media-source/voice/lab-w07-1-zh.m4a",
+     "voiceAt": 55.4,
+     "voiceDuration": 6.5
+    }
+   ]
+  },
+  {
+   "id": "w08",
+   "chapter": "04",
+   "start": 63.05,
+   "end": 72.7,
+   "sceneEnd": 73.5,
+   "lines": [
+    {
+     "start": 63.05,
+     "end": 72.7,
+     "voice": "media-source/voice/lab-w08-1-zh.m4a",
+     "voiceAt": 63.25,
+     "voiceDuration": 9.1
+    }
+   ]
+  },
+  {
+   "id": "w09",
+   "chapter": "04",
+   "start": 73.5,
+   "end": 82.55,
+   "sceneEnd": 85.05,
+   "lines": [
+    {
+     "start": 73.5,
+     "end": 82.55,
+     "voice": "media-source/voice/lab-w09-1-zh.m4a",
+     "voiceAt": 73.7,
+     "voiceDuration": 8.5
+    }
+   ]
+  }
+ ],
+ "violations": [],
+ "voices": {
+  "engine": "offline neural TTS (synthetic narration)",
+  "zh": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。",
+  "en": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ }
+}

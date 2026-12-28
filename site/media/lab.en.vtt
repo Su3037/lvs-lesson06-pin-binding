@@ -1,0 +1,38 @@
+WEBVTT
+
+w01-1
+00:00:00.600 --> 00:00:10.450
+This is the lab. On the left the extracted layout devices, in the middle the binding table, on the right the schematic.
+
+w02-1
+00:00:11.250 --> 00:00:17.800
+Choose an example at the top. We start from a half-finished draft, and the verdict is incomplete.
+
+w03-1
+00:00:18.600 --> 00:00:25.550
+Each row picks its schematic target from a menu; no dragging is needed, which also works well on a phone.
+
+w04-1
+00:00:26.350 --> 00:00:34.900
+Press Step: copy and sort first, then validate each entry, then check every terminal, with the pseudocode line highlighted.
+
+w05-1
+00:00:35.700 --> 00:00:45.950
+Switch to the wrong table: net_y is bound to a. X0.D and X1.D are marked as mismatches, with the lookup a against the expected y.
+
+w06-1
+00:00:46.750 --> 00:00:56.800
+Change net_y back to y: the explanation lists what changed, two terminals go from mismatch to match, and coverage is complete again.
+
+w07-1
+00:00:57.600 --> 00:01:06.550
+Save a snapshot and edit again: the before-and-after comparison lists the changes in coverage, types and pins separately.
+
+w08-1
+00:01:07.350 --> 00:01:15.000
+The phone-lab QR code carries the current table, the selected terminal and the step, and the phone computes on its own.
+
+w09-1
+00:01:15.800 --> 00:01:24.450
+Finally, online Python: the table and terminal records your functions return are checked independently, drawn, and compared with the reference.
+

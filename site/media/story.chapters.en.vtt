@@ -1,0 +1,62 @@
+WEBVTT
+
+s01
+00:00:00.000 --> 00:00:10.750
+Two drawings · One circuit, two drawings
+
+s02
+00:00:10.750 --> 00:00:17.410
+Two drawings · Do they agree?
+
+s03
+00:00:17.410 --> 00:00:32.030
+I · The table · The names differ
+
+s04
+00:00:32.030 --> 00:00:40.600
+I · The table · Pin and name binding
+
+s05
+00:00:40.600 --> 00:00:49.060
+I · The table · Which device is which
+
+s06
+00:00:49.060 --> 00:00:53.300
+I · The table · Nets too
+
+s07
+00:00:53.300 --> 00:01:03.150
+II · Check each pin · Check each terminal
+
+s08
+00:01:03.150 --> 00:01:08.200
+II · Check each pin · Six terminals
+
+s09
+00:01:08.200 --> 00:01:20.160
+III · A table cannot check itself · One wrong name
+
+s10
+00:01:20.160 --> 00:01:37.190
+III · A table cannot check itself · Checking finds it
+
+s11
+00:01:37.190 --> 00:01:42.500
+IV · Careful · A missing row
+
+s12
+00:01:42.500 --> 00:01:59.270
+IV · Careful · Names must match exactly
+
+s13
+00:01:59.270 --> 00:02:14.160
+IV · Careful · A larger circuit
+
+s14
+00:02:14.160 --> 00:02:50.600
+V · Summary · One table, two layers
+
+s15
+00:02:50.600 --> 00:03:09.823
+V · Summary · To the lab
+

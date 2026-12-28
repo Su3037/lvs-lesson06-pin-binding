@@ -1,0 +1,284 @@
+{
+ "concise-k01-1-en": {
+  "text": "This lesson: pin and name binding in LVS.",
+  "sha256": "cbd586fcaaa2d0e5230ae5ca61d1b639bde505704e5941601d980c66b621460a",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k01-2-en": {
+  "text": "First what the source algorithm actually does, then what else it takes to check a binding table.",
+  "sha256": "a9d8e6892df572b6a026eb158afce23d236e76a3b0d4e7b703b95906bb4c9b98",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-1-en": {
+  "text": "LVS compares a layout with its schematic. The extracted layout has its own names: devices X0 and X1, nets net a, net y, net vss and net vdd.",
+  "sha256": "9b5178ce244b115a8b5f8a2a64ee8f7e21bc153c6b6142f941389198d3b0c2c5",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-2-en": {
+  "text": "In the schematic the same things are called mn1 and mp1, and a, y, vss and vdd.",
+  "sha256": "197284e36425c8c710256387222035a2b8dcd6f5e8d273eca37d3bd52cd49f0e",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-3-en": {
+  "text": "To compare terminal by terminal, we first need to know what corresponds to what.",
+  "sha256": "d2b716514ca8353021267be551d429a16f5c52ae75ee97cb1eb1949b3d6ecf42",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-1-en": {
+  "text": "Input: a binding table that is already supplied, with a device map and a net map, pointing from layout id to schematic name.",
+  "sha256": "5d51b2c9990e7b66b57057d4d7a8e4e006c8f5e5a8893d993718bae61ae78f65",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-2-en": {
+  "text": "Output: copies of both maps, their pairs sorted by key, and two counts.",
+  "sha256": "8c502bc927b9192414761b5d00da68087937e86360c6a902d5826aa45caf6dcb",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-3-en": {
+  "text": "It infers no correspondence, recognises no geometry, and proves no equivalence.",
+  "sha256": "2dac5fc3644c46e06f98927a4ea6d9252a5a5a9fbd6609bac07100a33bf695d9",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k04-1-en": {
+  "text": "Step one, copy the device map: X0 to mn1, X1 to mp1.",
+  "sha256": "2fb699dfb41cc762b0ea2c3b7dee003055900fca9944400acee55d49215002f3",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k04-2-en": {
+  "text": "Step two, copy the net map: four entries, including both supplies, net vss and net vdd.",
+  "sha256": "6fd8a8c42f0ee145acb617fe9bff2c8f8fc5218dc82d5014af56bf77b8c65458",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-1-en": {
+  "text": "Step three, sort by key. net vdd comes before net vss, because d comes before s.",
+  "sha256": "011348e18b301c5d1356135a184350d1b9707b2214df3cb868fa22c36342c29d",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-2-en": {
+  "text": "Sorting changes the display order only, never what an entry means.",
+  "sha256": "d629f0af76d481731d4dadec7b3f761ac4fd1a44ef63bfe75ce7432c9be12527",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-3-en": {
+  "text": "Result: 2 device pairs and 4 net pairs. That is everything the source algorithm does.",
+  "sha256": "df4530565fac5b1fb37f5cddee17f3c1d96fe4a65352db68aff6f7d13453fc71",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k06-1-en": {
+  "text": "Write a for net y by mistake, and the core still returns 4 net pairs.",
+  "sha256": "a0483ff206766168e17a2de2b55118388e87a329462a6297df830fc27fbf5d64",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k06-2-en": {
+  "text": "So the count 4, by itself, says nothing about whether the table is right.",
+  "sha256": "7c0911afc0dd29b44743f0a2ae7435db1113557f26a16f5f8388fa7e13d42e9c",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k07-1-en": {
+  "text": "The teaching extension first builds four sets once: layout devices, schematic devices, layout nets and schematic nets.",
+  "sha256": "f360a9811b6f21f3e89f2c6c4f1aab10354139a5d1fce8d8f77d66c8543fc3c5",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k07-2-en": {
+  "text": "Then each entry: does the key exist? Does the value exist? Is the value already taken by another entry?",
+  "sha256": "cf73a2ceb9d6cbf9bc87d51005cfccd3b321e78c4fa8d31014e73ec98b5196d8",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k07-3-en": {
+  "text": "Finally coverage: every layout id has an entry and every schematic name is hit.",
+  "sha256": "edc8841b0920b28b6082cf9daf3a4c7e63c561ad78483abab1e22194275e3708",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-1-en": {
+  "text": "Then every terminal. X0's gate is on net a; the table gives a; mn1's gate in the schematic is a: a match.",
+  "sha256": "41d9c52b648f8e5bb98a97bebc817bdad759e11633fa725bf1b8a86769ff1ac8",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-2-en": {
+  "text": "X0's drain net y gives y and its source net vss gives vss, both matching mn1.",
+  "sha256": "67181aa981b163374dbc6a6e0fe8306843bdcf97b2096c1da1ddc36b8b96894c",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-3-en": {
+  "text": "X1 the same three, including the supply net vdd, which gives vdd. Six terminals, all matching.",
+  "sha256": "6227d4aea6e58e6edc92e493c8cc9cbf652b26d609210b83d815dea997dcae0a",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k09-1-en": {
+  "text": "Here is the full execution table: one row per terminal, with the layout net, the lookup result and the schematic expectation.",
+  "sha256": "8ff28e0291b34a6ee7b28d142b35401a811dcac347c903990ae5166ebf8e2622",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k09-2-en": {
+  "text": "Device types are compared first: nmos with nmos, pmos with pmos, and only then the pins.",
+  "sha256": "cc9d92824a6dc7d4d6565377c2a8a167b264c612659429d48097056a736025c6",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k10-1-en": {
+  "text": "Back to the wrong table, net y to a. Validation reports first: a is taken twice, and y is never hit.",
+  "sha256": "479b6daa544111463c61e2252cf57d705759f970df8d8ec478fc0e22f0ed815a",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k10-2-en": {
+  "text": "The terminal check finds mismatches at X0.D and X1.D: the table gives a, the schematic expects y.",
+  "sha256": "e098cb7bdae73c3f4c394b6bab7c0dd9f24e442d3b13bde6cc5480f5d8b9533a",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k11-1-en": {
+  "text": "Leave out net vdd: X1's source finds nothing, it is unbound, and the verdict is incomplete, not a pass.",
+  "sha256": "527fde8a9e7ef33715c5204d3d4097144e9f3d6a6c152ac6cfb222eba8710e08",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k11-2-en": {
+  "text": "Bind X0 to mp1: an nmos against a pmos, the types differ, and that pair's pins are skipped.",
+  "sha256": "84f1651c1c4d4637df66f173b8e916ed1989765661142f02d6eda4c2ecc50695",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k11-3-en": {
+  "text": "Point both layout devices at mn1: that breaks this example's one-to-one rule.",
+  "sha256": "d591f29f1d3dfb90c8d6879cccb5d1fc778c5fbc7b9a511c5424a51bf24a797d",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k12-1-en": {
+  "text": "Pseudocode lines one to six are the core: read, copy, sort, return.",
+  "sha256": "8455e831af0abadceeb1acb19dbacf406dd7edea11652bde944cff4763252b11",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k12-2-en": {
+  "text": "Lines seven to nine build the sets, check each entry and check coverage.",
+  "sha256": "c99a77d5b0cf9b142eac509307293ff8d2b744bf893b78fef5988ced70f81d46",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k12-3-en": {
+  "text": "Lines ten to twelve compare the types and every pin, and line thirteen gives the verdict.",
+  "sha256": "f1c79d2f2b426b8b71bd3e48ec28a4e1530811a2f7f53d2a89198f9e8ef025ce",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k13-1-en": {
+  "text": "Each terminal is compared exactly once; unknown names, duplicates, gaps and type errors are reported separately and never hide each other.",
+  "sha256": "f1ec6b0b52c639cde60f17d9ef34548fcb818bad4dd0686b6c511b1222df22bb",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k13-2-en": {
+  "text": "A pass only says that, in this model, the table makes every terminal's names agree. It is not a full LVS equivalence proof.",
+  "sha256": "f39a14bff565c4342e151238566f5fbf7dec12b5f14e70a0cc44acbf7de65974",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k14-1-en": {
+  "text": "The core copy is order D plus B, the sort order D log D plus B log B; the source code also deep-copies the whole design, order S.",
+  "sha256": "fe1575c768fdf28d103c72ccb864bc6dffef37bf6d1e9003483a300a1fffbade",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k14-2-en": {
+  "text": "The extension builds its sets once, order S; each lookup is then expected order 1, so all entries and terminals cost order D plus B plus T.",
+  "sha256": "4ac3ca4ab256487567ff33f2b65ea7f03facd0169d8240834f6ded7cc1f94514",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k14-3-en": {
+  "text": "Drawing, logging and animation are not part of the algorithm's complexity.",
+  "sha256": "4f1a0da748b14b0705278210172c9fa69f724d28f0de99c0cb8aceae9550cbc5",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k15-1-en": {
+  "text": "The core only copies and sorts a table that already exists; it never notices a wrong name and never fills a gap.",
+  "sha256": "c1f93d8f8779d4d3a5727db85cf0ef30de23d84c50bf3be35f8d8b4b0558e2d4",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k15-2-en": {
+  "text": "To trust the table, validate names, coverage and types, then check every terminal. Try it yourself in the lab.",
+  "sha256": "5f68ce88ed5f558151de90e618d46ec8d93e0b1719e99c840c8dd4d958ef479d",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w01-1-en": {
+  "text": "This is the lab. On the left the extracted layout devices, in the middle the binding table, on the right the schematic.",
+  "sha256": "1fcc5772df1878c0b2a6d14ca9469e447fcdedb450e6f511d124529229ee580e",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w02-1-en": {
+  "text": "Choose an example at the top. We start from a half-finished draft, and the verdict is incomplete.",
+  "sha256": "1707d180865c98cd37cd8f56c89360dda74efa18af147e12d98cc29a85548bd9",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w03-1-en": {
+  "text": "Each row picks its schematic target from a menu; no dragging is needed, which also works well on a phone.",
+  "sha256": "eb287a5e26e8d782b8e5433ef639dae2a30db63e92a5eecd57e6da9997af7a18",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w04-1-en": {
+  "text": "Press Step: copy and sort first, then validate each entry, then check every terminal, with the pseudocode line highlighted.",
+  "sha256": "43980b6ce7a0bff3eb30b7272e9a734746c65795ac424a18c42504ba77621380",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w05-1-en": {
+  "text": "Switch to the wrong table: net y is bound to a. X0.D and X1.D are marked as mismatches, with the lookup a against the expected y.",
+  "sha256": "ca4c07ba79c37c504431d2bc08827ad291792ed79441715f165103e4c32780d0",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w06-1-en": {
+  "text": "Change net y back to y: the explanation lists what changed, two terminals go from mismatch to match, and coverage is complete again.",
+  "sha256": "942dd42a0a96f7831d521e972e59d524c76e5e6883dadc83e6adcdb3710b3789",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w07-1-en": {
+  "text": "Save a snapshot and edit again: the before-and-after comparison lists the changes in coverage, types and pins separately.",
+  "sha256": "9d81510fa937b0614489aedc69ebffb39f51aec2032b8c7e69eedc1493895503",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w08-1-en": {
+  "text": "The phone-lab QR code carries the current table, the selected terminal and the step, and the phone computes on its own.",
+  "sha256": "755acb702acce50a6aa7a8ddcdf340c452265c9bfeb6038e026a9ee7096d4816",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w09-1-en": {
+  "text": "Finally, online Python: the table and terminal records your functions return are checked independently, drawn, and compared with the reference.",
+  "sha256": "a50f7842f8f1837bf8bec0b2afe37db4dd724982950b95ad9ca796f1cb0b4cf0",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ }
+}

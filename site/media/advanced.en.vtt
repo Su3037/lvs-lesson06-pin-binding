@@ -1,0 +1,110 @@
+WEBVTT
+
+a01-1
+00:00:00.600 --> 00:00:07.400
+Lookup goes layout id → schematic name. Reversed, all 6 entries are unknown.
+
+a01-2
+00:00:07.400 --> 00:00:14.422
+Identifiers are case-sensitive: net_A is an unknown name, and net_a becomes unbound.
+
+a01-3
+00:00:14.422 --> 00:00:22.556
+Unknown is an error (a name that does not exist); unbound is a gap (an existing name with no entry).
+
+a02-1
+00:00:23.356 --> 00:00:29.489
+The same table written in another order: the sorted pairs and the verdict are identical.
+
+a02-2
+00:00:29.489 --> 00:00:34.956
+Order is by Unicode code point: net_vdd < net_vss < net_y.
+
+a02-3
+00:00:34.956 --> 00:00:40.356
+Sorting is only for a stable display; electrical meaning does not depend on order.
+
+a03-1
+00:00:41.156 --> 00:00:47.067
+net_a → y, net_y → a: the table is complete, one-to-one and type-correct.
+
+a03-2
+00:00:47.067 --> 00:00:52.867
+Yet the terminal check finds 4 mismatches: both gates and both drains.
+
+a03-3
+00:00:52.867 --> 00:00:59.222
+Coverage and one-to-one are necessary, not a substitute for comparing every terminal.
+
+a04-1
+00:01:00.022 --> 00:01:05.489
+Extraction labels X0's D and S the other way: D = net_vss, S = net_y.
+
+a04-2
+00:01:05.489 --> 00:01:14.511
+A MOS drain and source are usually interchangeable electrically, but this model compares fixed labels: 2 mismatches.
+
+a04-3
+00:01:14.511 --> 00:01:21.644
+That is a limit of the model, not a circuit error; a real LVS declares swappable pins.
+
+a05-1
+00:01:22.444 --> 00:01:30.133
+A larger example: 4 devices and 6 nets, where n1 is the internal node between the two NMOS.
+
+a05-2
+00:01:30.133 --> 00:01:36.933
+The layout net names net_1 … net_6 have nothing to do with the schematic names: only the table connects them.
+
+a05-3
+00:01:36.933 --> 00:01:43.289
+All 12 terminals match; an independent Python implementation confirms it.
+
+a06-1
+00:01:44.089 --> 00:01:50.667
+Cross the two PMOS: X2 → mpb, X3 → mpa. The types agree and the table is complete.
+
+a06-2
+00:01:50.667 --> 00:01:57.467
+Drains and sources are all on y and vdd, so nothing shows there; only the two gates disagree.
+
+a06-3
+00:01:57.467 --> 00:02:04.267
+The device map and the net map must both be right for every terminal to agree.
+
+a07-1
+00:02:05.067 --> 00:02:13.533
+The source pin_binding deep-copies the whole design, then copies both maps: O(S + D + B) plus the sort.
+
+a07-2
+00:02:13.533 --> 00:02:22.222
+Downstream, match_devices raises a KeyError on an unknown id; this lesson reports a validation error instead.
+
+a07-3
+00:02:22.222 --> 00:02:30.911
+The source lvs_compare's matched_net_count counts every bound net that exists: it reports 4 even for the wrong table.
+
+a08-1
+00:02:31.711 --> 00:02:38.067
+Empty tables: 0 device pairs and 0 net pairs. No table is inferred.
+
+a08-2
+00:02:38.067 --> 00:02:46.089
+A draft with only X0 and net_a: an intermediate state, verdict incomplete, never shown as a pass.
+
+a08-3
+00:02:46.089 --> 00:02:52.889
+Gaps alone give incomplete; a single error makes the verdict fail.
+
+a09-1
+00:02:53.689 --> 00:03:00.711
+Extracting devices and nets from polygons: this lesson's layout is already annotated, not extracted.
+
+a09-2
+00:03:00.711 --> 00:03:07.956
+Finding the correspondence automatically: graph matching, symmetry, merging parallel devices, hierarchy.
+
+a09-3
+00:03:07.956 --> 00:03:15.422
+Net aliases, global case rules, swappable pins: each needs a separately declared model.
+

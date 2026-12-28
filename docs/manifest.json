@@ -1,0 +1,185 @@
+{
+ "lesson": "LVS Lesson 06 · pin and name binding (module02-03-pin-binding)",
+ "generated": "2026-12-28T16:24:10.256Z",
+ "commitOfTree": "dafc75cb79759b461be544a9e93feea9be90605f",
+ "note": "commitOfTree is the HEAD when this manifest was generated; the manifest itself is committed afterwards.",
+ "tests": {
+  "node --test tests/*.test.mjs": {
+   "pass": 25,
+   "fail": 0
+  },
+  "python3 -m pytest -q tests/": {
+   "pass": 10,
+   "fail": 0
+  },
+  "node tests/browser.mjs": {
+   "pass": 16,
+   "total": 16
+  },
+  "node tests/browser-python.mjs": {
+   "pass": 6,
+   "total": 6
+  },
+  "node scripts/check-media.mjs": {
+   "pass": 151,
+   "total": 151
+  },
+  "node scripts/check-frames.mjs": {
+   "frames": 96,
+   "withIssues": 0
+  }
+ },
+ "films": [
+  {
+   "film": "story",
+   "lang": "zh",
+   "file": "site/media/story.zh.mp4",
+   "bytes": 14283180,
+   "sha256": "77630a26a27877bc2dd05699097f9d1c2e293a01ce89adad9feadb24b3995014",
+   "seconds": 189.833333,
+   "frames": 5695,
+   "fps": 30,
+   "size": "1920x1080",
+   "clock": "music",
+   "captions": "site/media/story.zh.vtt",
+   "chapters": "site/media/story.chapters.zh.vtt"
+  },
+  {
+   "film": "story",
+   "lang": "en",
+   "file": "site/media/story.en.mp4",
+   "bytes": 14588291,
+   "sha256": "db407a127b0517b6be53d45931443af5234e353d4b3c5d5d7408c5bf1c71c31b",
+   "seconds": 189.833333,
+   "frames": 5695,
+   "fps": 30,
+   "size": "1920x1080",
+   "clock": "music",
+   "captions": "site/media/story.en.vtt",
+   "chapters": "site/media/story.chapters.en.vtt"
+  },
+  {
+   "film": "concise",
+   "lang": "zh",
+   "file": "site/media/concise.zh.mp4",
+   "bytes": 28375018,
+   "sha256": "437947f7fd3fd4c880f21561bb23d9ef2557fff68adcfaa1baae434e73b1e138",
+   "seconds": 319.7,
+   "frames": 9591,
+   "fps": 30,
+   "size": "1920x1080",
+   "clock": "voice",
+   "captions": "site/media/concise.zh.vtt",
+   "chapters": "site/media/concise.chapters.zh.vtt"
+  },
+  {
+   "film": "concise",
+   "lang": "en",
+   "file": "site/media/concise.en.mp4",
+   "bytes": 26388470,
+   "sha256": "3a54e6a123abcdded923851f78bff5b357853478b9a867dc53acbd174e71e392",
+   "seconds": 301.3,
+   "frames": 9039,
+   "fps": 30,
+   "size": "1920x1080",
+   "clock": "voice",
+   "captions": "site/media/concise.en.vtt",
+   "chapters": "site/media/concise.chapters.en.vtt"
+  },
+  {
+   "film": "advanced",
+   "lang": "zh",
+   "file": "site/media/advanced.zh.mp4",
+   "bytes": 18235143,
+   "sha256": "63e8bf9f7a363af33f6919f682ace8734bc8f9014ef4f799b3d4780ac57731ec",
+   "seconds": 197.933333,
+   "frames": 5938,
+   "fps": 30,
+   "size": "1920x1080",
+   "clock": "reading",
+   "captions": "site/media/advanced.zh.vtt",
+   "chapters": "site/media/advanced.chapters.zh.vtt"
+  },
+  {
+   "film": "advanced",
+   "lang": "en",
+   "file": "site/media/advanced.en.mp4",
+   "bytes": 18084213,
+   "sha256": "52e41a4af0de6fd8b5474efce2625dfae0a7ed0085cd0825a12f0b0df7e322c7",
+   "seconds": 197.933333,
+   "frames": 5938,
+   "fps": 30,
+   "size": "1920x1080",
+   "clock": "reading",
+   "captions": "site/media/advanced.en.vtt",
+   "chapters": "site/media/advanced.chapters.en.vtt"
+  },
+  {
+   "film": "lab",
+   "lang": "zh",
+   "file": "site/media/lab.zh.mp4",
+   "bytes": 9778637,
+   "sha256": "1516bdffed3d6e0f37ce3ddb7ec220053f5b9b4d172ff51f4ad8601e3459a295",
+   "seconds": 85.066667,
+   "frames": 2552,
+   "fps": 30,
+   "size": "1920x1080",
+   "clock": "voice",
+   "captions": "site/media/lab.zh.vtt",
+   "chapters": "site/media/lab.chapters.zh.vtt"
+  },
+  {
+   "film": "lab",
+   "lang": "en",
+   "file": "site/media/lab.en.mp4",
+   "bytes": 9965670,
+   "sha256": "7a69f8cd6b6f6138639e62fe0a1a840a31561668309167a44248e1694f573711",
+   "seconds": 86.966667,
+   "frames": 2609,
+   "fps": 30,
+   "size": "1920x1080",
+   "clock": "voice",
+   "captions": "site/media/lab.en.vtt",
+   "chapters": "site/media/lab.chapters.en.vtt"
+  }
+ ],
+ "files": [
+  {
+   "file": "site/slides/lvs06-slides.zh.pdf",
+   "bytes": 270818,
+   "sha256": "775e85f0141f4857cb248f9365da96332b02e48ae7bb1def4efbaa42b4ca2238"
+  },
+  {
+   "file": "site/slides/lvs06-slides.zh.pptx",
+   "bytes": 1356425,
+   "sha256": "6495e14dcce5c269c11fb76dbde4da9d68a74584cdd147cb38bd667a9ff2880d"
+  },
+  {
+   "file": "site/slides/lvs06-slides.en.pdf",
+   "bytes": 221562,
+   "sha256": "eec2962c03ab5a1bc7e5539edd4195bf6a26dae52d5e981c8d725192f12c8e0b"
+  },
+  {
+   "file": "site/slides/lvs06-slides.en.pptx",
+   "bytes": 1393241,
+   "sha256": "97bf388ff8fbe573aa2985cac0ef9ba9f5c450ff49e5a4914febbceac31a3f80"
+  },
+  {
+   "file": "site/downloads/lvs06-python.zip",
+   "bytes": 11122,
+   "sha256": "7e986e74e596814ecf3907a5ea8dbe36ce633bbeb51c3727c7717b60ff3c78b8"
+  },
+  {
+   "file": "site/python-lab/exercise.json",
+   "bytes": 119215,
+   "sha256": "f925e9c2a5411a1289f15beeadc9eb6a61241ae433483921cb7fcbed09d36275"
+  }
+ ],
+ "privateInputs": [
+  {
+   "what": "story-film music \"We Never (Remix)\"",
+   "committed": false,
+   "licence": "not covered by this repository's licences"
+  }
+ ]
+}

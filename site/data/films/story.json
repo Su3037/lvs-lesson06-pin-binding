@@ -1,0 +1,426 @@
+{
+ "id": "story",
+ "kind": "music",
+ "music": "wenever",
+ "title": {
+  "zh": "科普 · 两份图纸，一张对照表",
+  "en": "Popular science · Two drawings, one table"
+ },
+ "chapters": {
+  "00": {
+   "zh": "两份图纸",
+   "en": "Two drawings"
+  },
+  "01": {
+   "zh": "一 · 对照表",
+   "en": "I · The table"
+  },
+  "02": {
+   "zh": "二 · 逐个核对",
+   "en": "II · Check each pin"
+  },
+  "03": {
+   "zh": "三 · 表不会自查",
+   "en": "III · A table cannot check itself"
+  },
+  "04": {
+   "zh": "四 · 小心",
+   "en": "IV · Careful"
+  },
+  "05": {
+   "zh": "五 · 小结",
+   "en": "V · Summary"
+  }
+ },
+ "cues": [
+  {
+   "id": "s01",
+   "scene": "two_story",
+   "chapter": "00",
+   "layout": "wide",
+   "title": {
+    "zh": "同一个电路，两份图纸",
+    "en": "One circuit, two drawings"
+   },
+   "lines": [
+    {
+     "zh": "一块芯片，有两份图纸。",
+     "en": "A chip comes with two drawings.",
+     "hold": 3.5
+    },
+    {
+     "zh": "原理图说“接什么”，版图说“画在哪”。",
+     "en": "The schematic says what connects; the layout says where it is drawn.",
+     "hold": 4
+    }
+   ],
+   "at": 0
+  },
+  {
+   "id": "s02",
+   "scene": "same_story",
+   "chapter": "00",
+   "layout": "wide",
+   "title": {
+    "zh": "它们一致吗？",
+    "en": "Do they agree?"
+   },
+   "lines": [
+    {
+     "zh": "两份图纸，说的是同一个电路吗？",
+     "en": "Do the two drawings describe the same circuit?",
+     "hold": 4.5
+    }
+   ],
+   "at": 10.75
+  },
+  {
+   "id": "s03",
+   "scene": "names_story",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "名字对不上",
+    "en": "The names differ"
+   },
+   "lines": [
+    {
+     "zh": "版图里叫 X0、net_a；原理图里叫 mn1、a。",
+     "en": "The layout says X0 and net_a; the schematic says mn1 and a.",
+     "hold": 4.5,
+     "speak_zh": "版图里叫 X0、net a；原理图里叫 mn1、a。",
+     "speak_en": "The layout says X0 and net a; the schematic says mn1 and a."
+    },
+    {
+     "zh": "名字对不上，就没法逐个比较。",
+     "en": "Without matching names there is nothing to compare.",
+     "hold": 3.5
+    },
+    {
+     "zh": "先要一张对照表。",
+     "en": "First we need a table.",
+     "hold": 3
+    }
+   ],
+   "at": 17.41
+  },
+  {
+   "id": "s04",
+   "scene": "title_story",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "引脚与名字绑定",
+    "en": "Pin and name binding"
+   },
+   "lines": [
+    {
+     "zh": "",
+     "en": "",
+     "hold": 6
+    }
+   ],
+   "at": 32.03
+  },
+  {
+   "id": "s05",
+   "scene": "devmap_story",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "器件怎么对应",
+    "en": "Which device is which"
+   },
+   "lines": [
+    {
+     "zh": "对照表的方向：版图 → 原理图。",
+     "en": "The table points one way: layout → schematic.",
+     "hold": 3.5,
+     "speak_zh": "对照表的方向：版图 对应 原理图。",
+     "speak_en": "The table points one way: layout to schematic."
+    },
+    {
+     "zh": "X0 → mn1，X1 → mp1。",
+     "en": "X0 → mn1, X1 → mp1.",
+     "hold": 3.5,
+     "speak_zh": "X0 对应 mn1，X1 对应 mp1。",
+     "speak_en": "X0 to mn1, X1 to mp1."
+    }
+   ],
+   "at": 40.6
+  },
+  {
+   "id": "s06",
+   "scene": "netmap_story",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "网络也要对应",
+    "en": "Nets too"
+   },
+   "lines": [
+    {
+     "zh": "四个网络，电源也不能漏。",
+     "en": "Four nets, and neither supply may be left out.",
+     "hold": 3.5
+    }
+   ],
+   "at": 49.06
+  },
+  {
+   "id": "s07",
+   "scene": "check_story",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "逐个端子核对",
+    "en": "Check each terminal"
+   },
+   "lines": [
+    {
+     "zh": "X0 的栅极接 net_a，",
+     "en": "X0's gate is on net_a,",
+     "hold": 2.8,
+     "speak_zh": "X0 的栅极接 net a，",
+     "speak_en": "X0's gate is on net a,"
+    },
+    {
+     "zh": "查表得 a；",
+     "en": "the table says a;",
+     "hold": 2.6
+    },
+    {
+     "zh": "原理图里 mn1 的栅极也是 a。",
+     "en": "mn1's gate in the schematic is a too.",
+     "hold": 3
+    }
+   ],
+   "at": 53.3
+  },
+  {
+   "id": "s08",
+   "scene": "allok_story",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "六个端子",
+    "en": "Six terminals"
+   },
+   "lines": [
+    {
+     "zh": "六个端子，",
+     "en": "Six terminals,",
+     "hold": 2
+    },
+    {
+     "zh": "全部一致。",
+     "en": "all agree.",
+     "hold": 2
+    }
+   ],
+   "at": 63.15
+  },
+  {
+   "id": "s09",
+   "scene": "wrong_story",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "写错一个名字",
+    "en": "One wrong name"
+   },
+   "lines": [
+    {
+     "zh": "可是，表不会检查自己。",
+     "en": "But a table cannot check itself.",
+     "hold": 3.2
+    },
+    {
+     "zh": "把 net_y 写成 a，",
+     "en": "Write a for net_y,",
+     "hold": 2.8,
+     "speak_zh": "把 net y 写成 a，",
+     "speak_en": "Write a for net y,"
+    },
+    {
+     "zh": "表里照样是四行。",
+     "en": "and it still has four rows.",
+     "hold": 3
+    }
+   ],
+   "at": 68.2
+  },
+  {
+   "id": "s10",
+   "scene": "found_story",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "核对才发现",
+    "en": "Checking finds it"
+   },
+   "lines": [
+    {
+     "zh": "一核对端子：",
+     "en": "Check the terminals:",
+     "hold": 2.4
+    },
+    {
+     "zh": "两个漏极都对不上。",
+     "en": "both drains disagree.",
+     "hold": 3
+    },
+    {
+     "zh": "四行，不等于正确。",
+     "en": "Four rows is not the same as correct.",
+     "hold": 3.5
+    }
+   ],
+   "at": 80.16
+  },
+  {
+   "id": "s11",
+   "scene": "missing_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "漏了一行",
+    "en": "A missing row"
+   },
+   "lines": [
+    {
+     "zh": "漏掉电源，",
+     "en": "Leave out a supply,",
+     "hold": 2.2
+    },
+    {
+     "zh": "那叫不完整。",
+     "en": "and the table is incomplete.",
+     "hold": 2.6
+    }
+   ],
+   "at": 97.19
+  },
+  {
+   "id": "s12",
+   "scene": "careful_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "名字要一字不差",
+    "en": "Names must match exactly"
+   },
+   "lines": [
+    {
+     "zh": "名字区分大小写：net_A 不是 net_a。",
+     "en": "Names are case-sensitive: net_A is not net_a.",
+     "hold": 4,
+     "speak_zh": "名字区分大小写：net A 不是 net a。",
+     "speak_en": "Names are case-sensitive: net A is not net a."
+    },
+    {
+     "zh": "方向不能反：从版图查到原理图。",
+     "en": "Direction matters: look up from layout to schematic.",
+     "hold": 4
+    },
+    {
+     "zh": "而 G、D、S 要按标签一一比较。",
+     "en": "And G, D, S are compared label by label.",
+     "hold": 4
+    }
+   ],
+   "at": 102.5
+  },
+  {
+   "id": "s13",
+   "scene": "nand_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "大一点的电路",
+    "en": "A larger circuit"
+   },
+   "lines": [
+    {
+     "zh": "与非门 NAND2：12 个端子。",
+     "en": "A NAND2 gate: 12 terminals.",
+     "hold": 3.5
+    },
+    {
+     "zh": "两个 PMOS 绑反，栅极就对不上。",
+     "en": "Cross the two PMOS, and the gates disagree.",
+     "hold": 4
+    }
+   ],
+   "at": 119.27
+  },
+  {
+   "id": "s14",
+   "scene": "chip_story",
+   "chapter": "05",
+   "layout": "wide",
+   "title": {
+    "zh": "一张表，两层工作",
+    "en": "One table, two layers"
+   },
+   "lines": [
+    {
+     "zh": "复制表：不推断，不验证；",
+     "en": "Copy the table: infer nothing, check nothing;",
+     "hold": 3.5
+    },
+    {
+     "zh": "排序，只为显示稳定；",
+     "en": "sort, only for a stable display;",
+     "hold": 3.2
+    },
+    {
+     "zh": "名字存在、一对一、覆盖完整；",
+     "en": "names exist, one-to-one, full coverage;",
+     "hold": 3.5
+    },
+    {
+     "zh": "类型一致，才比引脚；",
+     "en": "types agree before pins are compared;",
+     "hold": 3.2
+    },
+    {
+     "zh": "G、D、S 逐个核对；",
+     "en": "G, D, S checked one by one;",
+     "hold": 3.2
+    },
+    {
+     "zh": "全部干净，才算通过。",
+     "en": "only all-clean is a pass.",
+     "hold": 3.5
+    }
+   ],
+   "at": 134.16
+  },
+  {
+   "id": "s15",
+   "scene": "end_story",
+   "chapter": "05",
+   "layout": "title",
+   "title": {
+    "zh": "去实验台",
+    "en": "To the lab"
+   },
+   "lines": [
+    {
+     "zh": "去实验台，自己绑一绑。",
+     "en": "Go to the lab and bind it yourself.",
+     "hold": 3.5
+    },
+    {
+     "zh": "音乐：We Never (Remix)（若如初见）· Hi Noise / 秋成",
+     "en": "Music: We Never (Remix) · Hi Noise / Qiucheng",
+     "hold": 4,
+     "speak_zh": "音乐：We Never (Remix)（若如初见）， Hi Noise / 秋成",
+     "speak_en": "Music: We Never (Remix) , Hi Noise / Qiucheng"
+    }
+   ],
+   "at": 170.6
+  }
+ ]
+}

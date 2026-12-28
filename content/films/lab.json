@@ -1,0 +1,176 @@
+{
+ "id": "lab",
+ "kind": "voice",
+ "title": {
+  "zh": "实验演示 · 绑定实验台",
+  "en": "Lab walkthrough · The binding lab"
+ },
+ "chapters": {
+  "01": {
+   "zh": "实验台",
+   "en": "The lab"
+  },
+  "02": {
+   "zh": "绑定与核对",
+   "en": "Bind and check"
+  },
+  "03": {
+   "zh": "诊断与修复",
+   "en": "Diagnose and fix"
+  },
+  "04": {
+   "zh": "手机与 Python",
+   "en": "Phone and Python"
+  }
+ },
+ "cues": [
+  {
+   "id": "w01",
+   "chapter": "01",
+   "title": {
+    "zh": "打开实验台",
+    "en": "Open the lab"
+   },
+   "lines": [
+    {
+     "zh": "这是实验台。左边是提取后的版图器件，中间是绑定表，右边是原理图。",
+     "en": "This is the lab. On the left the extracted layout devices, in the middle the binding table, on the right the schematic.",
+     "hold": 3
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w02",
+   "chapter": "01",
+   "title": {
+    "zh": "选例子",
+    "en": "Choose an example"
+   },
+   "lines": [
+    {
+     "zh": "上面选例子。我们从一张只绑了一半的草稿开始，结论是“不完整”。",
+     "en": "Choose an example at the top. We start from a half-finished draft, and the verdict is incomplete.",
+     "hold": 3
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w03",
+   "chapter": "02",
+   "title": {
+    "zh": "选目标",
+    "en": "Pick a target"
+   },
+   "lines": [
+    {
+     "zh": "每一行用下拉框选原理图里的目标，不用拖线，手机上也一样好用。",
+     "en": "Each row picks its schematic target from a menu; no dragging is needed, which also works well on a phone.",
+     "hold": 3
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w04",
+   "chapter": "02",
+   "title": {
+    "zh": "单步核对",
+    "en": "Step through"
+   },
+   "lines": [
+    {
+     "zh": "按“单步”：先复制和排序，再验证每一项，然后逐个端子核对，伪代码同步高亮。",
+     "en": "Press Step: copy and sort first, then validate each entry, then check every terminal, with the pseudocode line highlighted.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w05",
+   "chapter": "03",
+   "title": {
+    "zh": "发现错误",
+    "en": "Find the error"
+   },
+   "lines": [
+    {
+     "zh": "换成错例：net_y 绑到了 a。X0.D 和 X1.D 标成不一致，下面写明查表得 a、原理图要 y。",
+     "en": "Switch to the wrong table: net_y is bound to a. X0.D and X1.D are marked as mismatches, with the lookup a against the expected y.",
+     "hold": 3.5,
+     "speak_zh": "换成错例：net y 绑到了 a。X0.D 和 X1.D 标成不一致，下面写明查表得 a、原理图要 y。",
+     "speak_en": "Switch to the wrong table: net y is bound to a. X0.D and X1.D are marked as mismatches, with the lookup a against the expected y."
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w06",
+   "chapter": "03",
+   "title": {
+    "zh": "修复并重查",
+    "en": "Fix and recheck"
+   },
+   "lines": [
+    {
+     "zh": "把 net_y 改回 y：说明栏列出变化，两个端子从不一致变成一致，覆盖也恢复完整。",
+     "en": "Change net_y back to y: the explanation lists what changed, two terminals go from mismatch to match, and coverage is complete again.",
+     "hold": 3.5,
+     "speak_zh": "把 net y 改回 y：说明栏列出变化，两个端子从不一致变成一致，覆盖也恢复完整。",
+     "speak_en": "Change net y back to y: the explanation lists what changed, two terminals go from mismatch to match, and coverage is complete again."
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w07",
+   "chapter": "03",
+   "title": {
+    "zh": "快照对比",
+    "en": "Snapshot and compare"
+   },
+   "lines": [
+    {
+     "zh": "存一个快照再修改，前后对比会分别列出覆盖、类型和引脚的变化。",
+     "en": "Save a snapshot and edit again: the before-and-after comparison lists the changes in coverage, types and pins separately.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w08",
+   "chapter": "04",
+   "title": {
+    "zh": "带到手机上",
+    "en": "Take it to a phone"
+   },
+   "lines": [
+    {
+     "zh": "“手机实验台”二维码会带上当前的表、选中的端子和步数，手机上独立计算。",
+     "en": "The phone-lab QR code carries the current table, the selected terminal and the step, and the phone computes on its own.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w09",
+   "chapter": "04",
+   "title": {
+    "zh": "在线 Python",
+    "en": "Online Python"
+   },
+   "lines": [
+    {
+     "zh": "最后是在线 Python：你的函数返回的表和端子记录会被独立检查、画出来，并和参考比较。",
+     "en": "Finally, online Python: the table and terminal records your functions return are checked independently, drawn, and compared with the reference.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  }
+ ]
+}

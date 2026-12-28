@@ -1,0 +1,4505 @@
+{
+ "version": 1,
+ "designs": {
+  "tiny": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    }
+   }
+  },
+  "wrongNet": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "a",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    }
+   }
+  },
+  "missingVdd": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss"
+    }
+   }
+  },
+  "typeSwap": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mp1",
+     "X1": "mn1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    }
+   }
+  },
+  "dupDevice": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mn1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    }
+   }
+  },
+  "unknownId": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vcc"
+    }
+   }
+  },
+  "caseSens": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_A": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    }
+   }
+  },
+  "reversed": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "mn1": "X0",
+     "mp1": "X1"
+    },
+    "nets": {
+     "a": "net_a",
+     "y": "net_y",
+     "vss": "net_vss",
+     "vdd": "net_vdd"
+    }
+   }
+  },
+  "swapIO": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "y",
+     "net_y": "a",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    }
+   }
+  },
+  "empty": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {},
+    "nets": {}
+   }
+  },
+  "partial": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mn1"
+    },
+    "nets": {
+     "net_a": "a"
+    }
+   }
+  },
+  "keyOrder": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X1": "mp1",
+     "X0": "mn1"
+    },
+    "nets": {
+     "net_vdd": "vdd",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_a": "a"
+    }
+   }
+  },
+  "dsSwap": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_vss",
+       "S": "net_y"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    }
+   }
+  },
+  "nand": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "b": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mna",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "n1"
+      }
+     },
+     {
+      "id": "mnb",
+      "type": "nmos",
+      "pins": {
+       "G": "b",
+       "D": "n1",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mpa",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     },
+     {
+      "id": "mpb",
+      "type": "pmos",
+      "pins": {
+       "G": "b",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_3",
+       "D": "net_1",
+       "S": "net_6"
+      }
+     },
+     {
+      "id": "X1",
+      "type": "nmos",
+      "pins": {
+       "G": "net_4",
+       "D": "net_6",
+       "S": "net_2"
+      }
+     },
+     {
+      "id": "X2",
+      "type": "pmos",
+      "pins": {
+       "G": "net_3",
+       "D": "net_1",
+       "S": "net_5"
+      }
+     },
+     {
+      "id": "X3",
+      "type": "pmos",
+      "pins": {
+       "G": "net_4",
+       "D": "net_1",
+       "S": "net_5"
+      }
+     }
+    ],
+    "nets": {
+     "net_1": {
+      "port": "y"
+     },
+     "net_2": {
+      "port": "vss"
+     },
+     "net_3": {
+      "port": "a"
+     },
+     "net_4": {
+      "port": "b"
+     },
+     "net_5": {
+      "port": "vdd"
+     },
+     "net_6": {}
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mna",
+     "X1": "mnb",
+     "X2": "mpa",
+     "X3": "mpb"
+    },
+    "nets": {
+     "net_1": "y",
+     "net_2": "vss",
+     "net_3": "a",
+     "net_4": "b",
+     "net_5": "vdd",
+     "net_6": "n1"
+    }
+   }
+  },
+  "nandSwap": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "b": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mna",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "n1"
+      }
+     },
+     {
+      "id": "mnb",
+      "type": "nmos",
+      "pins": {
+       "G": "b",
+       "D": "n1",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mpa",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     },
+     {
+      "id": "mpb",
+      "type": "pmos",
+      "pins": {
+       "G": "b",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_3",
+       "D": "net_1",
+       "S": "net_6"
+      }
+     },
+     {
+      "id": "X1",
+      "type": "nmos",
+      "pins": {
+       "G": "net_4",
+       "D": "net_6",
+       "S": "net_2"
+      }
+     },
+     {
+      "id": "X2",
+      "type": "pmos",
+      "pins": {
+       "G": "net_3",
+       "D": "net_1",
+       "S": "net_5"
+      }
+     },
+     {
+      "id": "X3",
+      "type": "pmos",
+      "pins": {
+       "G": "net_4",
+       "D": "net_1",
+       "S": "net_5"
+      }
+     }
+    ],
+    "nets": {
+     "net_1": {
+      "port": "y"
+     },
+     "net_2": {
+      "port": "vss"
+     },
+     "net_3": {
+      "port": "a"
+     },
+     "net_4": {
+      "port": "b"
+     },
+     "net_5": {
+      "port": "vdd"
+     },
+     "net_6": {}
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": "mna",
+     "X1": "mnb",
+     "X2": "mpb",
+     "X3": "mpa"
+    },
+    "nets": {
+     "net_1": "y",
+     "net_2": "vss",
+     "net_3": "a",
+     "net_4": "b",
+     "net_5": "vdd",
+     "net_6": "n1"
+    }
+   }
+  },
+  "nobinding": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   }
+  },
+  "badtype": {
+   "schematic": {
+    "ports": {
+     "a": "input",
+     "y": "output",
+     "vdd": "power",
+     "vss": "ground"
+    },
+    "devices": [
+     {
+      "id": "mn1",
+      "type": "nmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vss"
+      }
+     },
+     {
+      "id": "mp1",
+      "type": "pmos",
+      "pins": {
+       "G": "a",
+       "D": "y",
+       "S": "vdd"
+      }
+     }
+    ]
+   },
+   "layout": {
+    "layers": [
+     "DIFF",
+     "POLY",
+     "M1",
+     "NPLUS",
+     "PPLUS"
+    ],
+    "shapes": [
+     {
+      "id": "ndiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pdiff",
+      "layer": "DIFF",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "poly",
+      "layer": "POLY",
+      "x0": 5,
+      "y0": 1,
+      "x1": 7,
+      "y1": 15
+     },
+     {
+      "id": "nplus",
+      "layer": "NPLUS",
+      "x0": 2,
+      "y0": 2,
+      "x1": 10,
+      "y1": 6
+     },
+     {
+      "id": "pplus",
+      "layer": "PPLUS",
+      "x0": 2,
+      "y0": 10,
+      "x1": 10,
+      "y1": 14
+     },
+     {
+      "id": "m1_a",
+      "layer": "M1",
+      "x0": 5,
+      "y0": 7,
+      "x1": 7,
+      "y1": 9
+     },
+     {
+      "id": "m1_y",
+      "layer": "M1",
+      "x0": 8,
+      "y0": 4,
+      "x1": 14,
+      "y1": 12
+     },
+     {
+      "id": "m1_vss",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 2,
+      "x1": 3,
+      "y1": 6
+     },
+     {
+      "id": "m1_vdd",
+      "layer": "M1",
+      "x0": 0,
+      "y0": 10,
+      "x1": 3,
+      "y1": 14
+     }
+    ],
+    "devices": [
+     {
+      "id": "X0",
+      "type": "nmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vss"
+      },
+      "from_shapes": [
+       "ndiff",
+       "poly",
+       "nplus"
+      ]
+     },
+     {
+      "id": "X1",
+      "type": "pmos",
+      "pins": {
+       "G": "net_a",
+       "D": "net_y",
+       "S": "net_vdd"
+      },
+      "from_shapes": [
+       "pdiff",
+       "poly",
+       "pplus"
+      ]
+     }
+    ],
+    "nets": {
+     "net_a": {
+      "shapes": [
+       "poly",
+       "m1_a"
+      ],
+      "port": "a"
+     },
+     "net_y": {
+      "shapes": [
+       "m1_y"
+      ],
+      "port": "y"
+     },
+     "net_vss": {
+      "shapes": [
+       "m1_vss",
+       "ndiff"
+      ],
+      "port": "vss"
+     },
+     "net_vdd": {
+      "shapes": [
+       "m1_vdd",
+       "pdiff"
+      ],
+      "port": "vdd"
+     }
+    }
+   },
+   "binding": {
+    "devices": {
+     "X0": 1
+    },
+    "nets": {}
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "pin_binding · tiny",
+   "fn": "pin_binding",
+   "scene": "tiny",
+   "expect": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mn1"
+     ],
+     [
+      "X1",
+      "mp1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_a",
+      "a"
+     ],
+     [
+      "net_vdd",
+      "vdd"
+     ],
+     [
+      "net_vss",
+      "vss"
+     ],
+     [
+      "net_y",
+      "y"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 4
+   }
+  },
+  {
+   "name": "pin_binding · wrongNet",
+   "fn": "pin_binding",
+   "scene": "wrongNet",
+   "expect": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "a",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mn1"
+     ],
+     [
+      "X1",
+      "mp1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_a",
+      "a"
+     ],
+     [
+      "net_vdd",
+      "vdd"
+     ],
+     [
+      "net_vss",
+      "vss"
+     ],
+     [
+      "net_y",
+      "a"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 4
+   }
+  },
+  {
+   "name": "pin_binding · missingVdd",
+   "fn": "pin_binding",
+   "scene": "missingVdd",
+   "expect": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mn1"
+     ],
+     [
+      "X1",
+      "mp1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_a",
+      "a"
+     ],
+     [
+      "net_vss",
+      "vss"
+     ],
+     [
+      "net_y",
+      "y"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 3
+   }
+  },
+  {
+   "name": "pin_binding · typeSwap",
+   "fn": "pin_binding",
+   "scene": "typeSwap",
+   "expect": {
+    "devices": {
+     "X0": "mp1",
+     "X1": "mn1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mp1"
+     ],
+     [
+      "X1",
+      "mn1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_a",
+      "a"
+     ],
+     [
+      "net_vdd",
+      "vdd"
+     ],
+     [
+      "net_vss",
+      "vss"
+     ],
+     [
+      "net_y",
+      "y"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 4
+   }
+  },
+  {
+   "name": "pin_binding · dupDevice",
+   "fn": "pin_binding",
+   "scene": "dupDevice",
+   "expect": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mn1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mn1"
+     ],
+     [
+      "X1",
+      "mn1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_a",
+      "a"
+     ],
+     [
+      "net_vdd",
+      "vdd"
+     ],
+     [
+      "net_vss",
+      "vss"
+     ],
+     [
+      "net_y",
+      "y"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 4
+   }
+  },
+  {
+   "name": "pin_binding · unknownId",
+   "fn": "pin_binding",
+   "scene": "unknownId",
+   "expect": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vcc"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mn1"
+     ],
+     [
+      "X1",
+      "mp1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_a",
+      "a"
+     ],
+     [
+      "net_vdd",
+      "vcc"
+     ],
+     [
+      "net_vss",
+      "vss"
+     ],
+     [
+      "net_y",
+      "y"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 4
+   }
+  },
+  {
+   "name": "pin_binding · caseSens",
+   "fn": "pin_binding",
+   "scene": "caseSens",
+   "expect": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_A": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mn1"
+     ],
+     [
+      "X1",
+      "mp1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_A",
+      "a"
+     ],
+     [
+      "net_vdd",
+      "vdd"
+     ],
+     [
+      "net_vss",
+      "vss"
+     ],
+     [
+      "net_y",
+      "y"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 4
+   }
+  },
+  {
+   "name": "pin_binding · reversed",
+   "fn": "pin_binding",
+   "scene": "reversed",
+   "expect": {
+    "devices": {
+     "mn1": "X0",
+     "mp1": "X1"
+    },
+    "nets": {
+     "a": "net_a",
+     "y": "net_y",
+     "vss": "net_vss",
+     "vdd": "net_vdd"
+    },
+    "device_pairs": [
+     [
+      "mn1",
+      "X0"
+     ],
+     [
+      "mp1",
+      "X1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "a",
+      "net_a"
+     ],
+     [
+      "vdd",
+      "net_vdd"
+     ],
+     [
+      "vss",
+      "net_vss"
+     ],
+     [
+      "y",
+      "net_y"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 4
+   }
+  },
+  {
+   "name": "pin_binding · swapIO",
+   "fn": "pin_binding",
+   "scene": "swapIO",
+   "expect": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "y",
+     "net_y": "a",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mn1"
+     ],
+     [
+      "X1",
+      "mp1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_a",
+      "y"
+     ],
+     [
+      "net_vdd",
+      "vdd"
+     ],
+     [
+      "net_vss",
+      "vss"
+     ],
+     [
+      "net_y",
+      "a"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 4
+   }
+  },
+  {
+   "name": "pin_binding · empty",
+   "fn": "pin_binding",
+   "scene": "empty",
+   "expect": {
+    "devices": {},
+    "nets": {},
+    "device_pairs": [],
+    "net_pairs": [],
+    "device_count": 0,
+    "net_count": 0
+   }
+  },
+  {
+   "name": "pin_binding · partial",
+   "fn": "pin_binding",
+   "scene": "partial",
+   "expect": {
+    "devices": {
+     "X0": "mn1"
+    },
+    "nets": {
+     "net_a": "a"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mn1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_a",
+      "a"
+     ]
+    ],
+    "device_count": 1,
+    "net_count": 1
+   }
+  },
+  {
+   "name": "pin_binding · keyOrder",
+   "fn": "pin_binding",
+   "scene": "keyOrder",
+   "expect": {
+    "devices": {
+     "X1": "mp1",
+     "X0": "mn1"
+    },
+    "nets": {
+     "net_vdd": "vdd",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_a": "a"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mn1"
+     ],
+     [
+      "X1",
+      "mp1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_a",
+      "a"
+     ],
+     [
+      "net_vdd",
+      "vdd"
+     ],
+     [
+      "net_vss",
+      "vss"
+     ],
+     [
+      "net_y",
+      "y"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 4
+   }
+  },
+  {
+   "name": "pin_binding · dsSwap",
+   "fn": "pin_binding",
+   "scene": "dsSwap",
+   "expect": {
+    "devices": {
+     "X0": "mn1",
+     "X1": "mp1"
+    },
+    "nets": {
+     "net_a": "a",
+     "net_y": "y",
+     "net_vss": "vss",
+     "net_vdd": "vdd"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mn1"
+     ],
+     [
+      "X1",
+      "mp1"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_a",
+      "a"
+     ],
+     [
+      "net_vdd",
+      "vdd"
+     ],
+     [
+      "net_vss",
+      "vss"
+     ],
+     [
+      "net_y",
+      "y"
+     ]
+    ],
+    "device_count": 2,
+    "net_count": 4
+   }
+  },
+  {
+   "name": "pin_binding · nand",
+   "fn": "pin_binding",
+   "scene": "nand",
+   "expect": {
+    "devices": {
+     "X0": "mna",
+     "X1": "mnb",
+     "X2": "mpa",
+     "X3": "mpb"
+    },
+    "nets": {
+     "net_1": "y",
+     "net_2": "vss",
+     "net_3": "a",
+     "net_4": "b",
+     "net_5": "vdd",
+     "net_6": "n1"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mna"
+     ],
+     [
+      "X1",
+      "mnb"
+     ],
+     [
+      "X2",
+      "mpa"
+     ],
+     [
+      "X3",
+      "mpb"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_1",
+      "y"
+     ],
+     [
+      "net_2",
+      "vss"
+     ],
+     [
+      "net_3",
+      "a"
+     ],
+     [
+      "net_4",
+      "b"
+     ],
+     [
+      "net_5",
+      "vdd"
+     ],
+     [
+      "net_6",
+      "n1"
+     ]
+    ],
+    "device_count": 4,
+    "net_count": 6
+   }
+  },
+  {
+   "name": "pin_binding · nandSwap",
+   "fn": "pin_binding",
+   "scene": "nandSwap",
+   "expect": {
+    "devices": {
+     "X0": "mna",
+     "X1": "mnb",
+     "X2": "mpb",
+     "X3": "mpa"
+    },
+    "nets": {
+     "net_1": "y",
+     "net_2": "vss",
+     "net_3": "a",
+     "net_4": "b",
+     "net_5": "vdd",
+     "net_6": "n1"
+    },
+    "device_pairs": [
+     [
+      "X0",
+      "mna"
+     ],
+     [
+      "X1",
+      "mnb"
+     ],
+     [
+      "X2",
+      "mpb"
+     ],
+     [
+      "X3",
+      "mpa"
+     ]
+    ],
+    "net_pairs": [
+     [
+      "net_1",
+      "y"
+     ],
+     [
+      "net_2",
+      "vss"
+     ],
+     [
+      "net_3",
+      "a"
+     ],
+     [
+      "net_4",
+      "b"
+     ],
+     [
+      "net_5",
+      "vdd"
+     ],
+     [
+      "net_6",
+      "n1"
+     ]
+    ],
+    "device_count": 4,
+    "net_count": 6
+   }
+  },
+  {
+   "name": "validate_binding · tiny",
+   "fn": "validate_binding",
+   "scene": "tiny",
+   "expect": {
+    "issues": [],
+    "endpoints_ok": true,
+    "one_to_one": true,
+    "complete": true
+   }
+  },
+  {
+   "name": "validate_binding · wrongNet",
+   "fn": "validate_binding",
+   "scene": "wrongNet",
+   "expect": {
+    "issues": [
+     [
+      "duplicate-net-target",
+      "net_y"
+     ],
+     [
+      "untargeted-schematic-net",
+      "y"
+     ]
+    ],
+    "endpoints_ok": true,
+    "one_to_one": false,
+    "complete": false
+   }
+  },
+  {
+   "name": "validate_binding · missingVdd",
+   "fn": "validate_binding",
+   "scene": "missingVdd",
+   "expect": {
+    "issues": [
+     [
+      "unbound-layout-net",
+      "net_vdd"
+     ],
+     [
+      "untargeted-schematic-net",
+      "vdd"
+     ]
+    ],
+    "endpoints_ok": true,
+    "one_to_one": true,
+    "complete": false
+   }
+  },
+  {
+   "name": "validate_binding · dupDevice",
+   "fn": "validate_binding",
+   "scene": "dupDevice",
+   "expect": {
+    "issues": [
+     [
+      "duplicate-device-target",
+      "X1"
+     ],
+     [
+      "untargeted-schematic-device",
+      "mp1"
+     ]
+    ],
+    "endpoints_ok": true,
+    "one_to_one": false,
+    "complete": false
+   }
+  },
+  {
+   "name": "validate_binding · unknownId",
+   "fn": "validate_binding",
+   "scene": "unknownId",
+   "expect": {
+    "issues": [
+     [
+      "unknown-schematic-net",
+      "net_vdd"
+     ],
+     [
+      "untargeted-schematic-net",
+      "vdd"
+     ]
+    ],
+    "endpoints_ok": false,
+    "one_to_one": true,
+    "complete": false
+   }
+  },
+  {
+   "name": "validate_binding · caseSens",
+   "fn": "validate_binding",
+   "scene": "caseSens",
+   "expect": {
+    "issues": [
+     [
+      "unbound-layout-net",
+      "net_a"
+     ],
+     [
+      "unknown-layout-net",
+      "net_A"
+     ]
+    ],
+    "endpoints_ok": false,
+    "one_to_one": true,
+    "complete": false
+   }
+  },
+  {
+   "name": "validate_binding · reversed",
+   "fn": "validate_binding",
+   "scene": "reversed",
+   "expect": {
+    "issues": [
+     [
+      "unbound-layout-device",
+      "X0"
+     ],
+     [
+      "unbound-layout-device",
+      "X1"
+     ],
+     [
+      "unbound-layout-net",
+      "net_a"
+     ],
+     [
+      "unbound-layout-net",
+      "net_vdd"
+     ],
+     [
+      "unbound-layout-net",
+      "net_vss"
+     ],
+     [
+      "unbound-layout-net",
+      "net_y"
+     ],
+     [
+      "unknown-layout-device",
+      "mn1"
+     ],
+     [
+      "unknown-layout-device",
+      "mp1"
+     ],
+     [
+      "unknown-layout-net",
+      "a"
+     ],
+     [
+      "unknown-layout-net",
+      "vdd"
+     ],
+     [
+      "unknown-layout-net",
+      "vss"
+     ],
+     [
+      "unknown-layout-net",
+      "y"
+     ],
+     [
+      "unknown-schematic-device",
+      "mn1"
+     ],
+     [
+      "unknown-schematic-device",
+      "mp1"
+     ],
+     [
+      "unknown-schematic-net",
+      "a"
+     ],
+     [
+      "unknown-schematic-net",
+      "vdd"
+     ],
+     [
+      "unknown-schematic-net",
+      "vss"
+     ],
+     [
+      "unknown-schematic-net",
+      "y"
+     ],
+     [
+      "untargeted-schematic-device",
+      "mn1"
+     ],
+     [
+      "untargeted-schematic-device",
+      "mp1"
+     ],
+     [
+      "untargeted-schematic-net",
+      "a"
+     ],
+     [
+      "untargeted-schematic-net",
+      "vdd"
+     ],
+     [
+      "untargeted-schematic-net",
+      "vss"
+     ],
+     [
+      "untargeted-schematic-net",
+      "y"
+     ]
+    ],
+    "endpoints_ok": false,
+    "one_to_one": true,
+    "complete": false
+   }
+  },
+  {
+   "name": "validate_binding · empty",
+   "fn": "validate_binding",
+   "scene": "empty",
+   "expect": {
+    "issues": [
+     [
+      "unbound-layout-device",
+      "X0"
+     ],
+     [
+      "unbound-layout-device",
+      "X1"
+     ],
+     [
+      "unbound-layout-net",
+      "net_a"
+     ],
+     [
+      "unbound-layout-net",
+      "net_vdd"
+     ],
+     [
+      "unbound-layout-net",
+      "net_vss"
+     ],
+     [
+      "unbound-layout-net",
+      "net_y"
+     ],
+     [
+      "untargeted-schematic-device",
+      "mn1"
+     ],
+     [
+      "untargeted-schematic-device",
+      "mp1"
+     ],
+     [
+      "untargeted-schematic-net",
+      "a"
+     ],
+     [
+      "untargeted-schematic-net",
+      "vdd"
+     ],
+     [
+      "untargeted-schematic-net",
+      "vss"
+     ],
+     [
+      "untargeted-schematic-net",
+      "y"
+     ]
+    ],
+    "endpoints_ok": true,
+    "one_to_one": true,
+    "complete": false
+   }
+  },
+  {
+   "name": "validate_binding · keyOrder",
+   "fn": "validate_binding",
+   "scene": "keyOrder",
+   "expect": {
+    "issues": [],
+    "endpoints_ok": true,
+    "one_to_one": true,
+    "complete": true
+   }
+  },
+  {
+   "name": "compare_pins · tiny",
+   "fn": "compare_pins",
+   "scene": "tiny",
+   "expect": {
+    "terminals": [
+     [
+      "X0",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X0",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X0",
+      "S",
+      "match",
+      "vss"
+     ],
+     [
+      "X1",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X1",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X1",
+      "S",
+      "match",
+      "vdd"
+     ]
+    ],
+    "skipped": [],
+    "match": 6,
+    "mismatch": 0,
+    "unbound": 0
+   }
+  },
+  {
+   "name": "compare_pins · wrongNet",
+   "fn": "compare_pins",
+   "scene": "wrongNet",
+   "expect": {
+    "terminals": [
+     [
+      "X0",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X0",
+      "D",
+      "mismatch",
+      "a"
+     ],
+     [
+      "X0",
+      "S",
+      "match",
+      "vss"
+     ],
+     [
+      "X1",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X1",
+      "D",
+      "mismatch",
+      "a"
+     ],
+     [
+      "X1",
+      "S",
+      "match",
+      "vdd"
+     ]
+    ],
+    "skipped": [],
+    "match": 4,
+    "mismatch": 2,
+    "unbound": 0
+   }
+  },
+  {
+   "name": "compare_pins · missingVdd",
+   "fn": "compare_pins",
+   "scene": "missingVdd",
+   "expect": {
+    "terminals": [
+     [
+      "X0",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X0",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X0",
+      "S",
+      "match",
+      "vss"
+     ],
+     [
+      "X1",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X1",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X1",
+      "S",
+      "unbound",
+      null
+     ]
+    ],
+    "skipped": [],
+    "match": 5,
+    "mismatch": 0,
+    "unbound": 1
+   }
+  },
+  {
+   "name": "compare_pins · typeSwap",
+   "fn": "compare_pins",
+   "scene": "typeSwap",
+   "expect": {
+    "terminals": [],
+    "skipped": [
+     [
+      "X0",
+      "type-mismatch"
+     ],
+     [
+      "X1",
+      "type-mismatch"
+     ]
+    ],
+    "match": 0,
+    "mismatch": 0,
+    "unbound": 0
+   }
+  },
+  {
+   "name": "compare_pins · dupDevice",
+   "fn": "compare_pins",
+   "scene": "dupDevice",
+   "expect": {
+    "terminals": [
+     [
+      "X0",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X0",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X0",
+      "S",
+      "match",
+      "vss"
+     ]
+    ],
+    "skipped": [
+     [
+      "X1",
+      "type-mismatch"
+     ]
+    ],
+    "match": 3,
+    "mismatch": 0,
+    "unbound": 0
+   }
+  },
+  {
+   "name": "compare_pins · swapIO",
+   "fn": "compare_pins",
+   "scene": "swapIO",
+   "expect": {
+    "terminals": [
+     [
+      "X0",
+      "G",
+      "mismatch",
+      "y"
+     ],
+     [
+      "X0",
+      "D",
+      "mismatch",
+      "a"
+     ],
+     [
+      "X0",
+      "S",
+      "match",
+      "vss"
+     ],
+     [
+      "X1",
+      "G",
+      "mismatch",
+      "y"
+     ],
+     [
+      "X1",
+      "D",
+      "mismatch",
+      "a"
+     ],
+     [
+      "X1",
+      "S",
+      "match",
+      "vdd"
+     ]
+    ],
+    "skipped": [],
+    "match": 2,
+    "mismatch": 4,
+    "unbound": 0
+   }
+  },
+  {
+   "name": "compare_pins · partial",
+   "fn": "compare_pins",
+   "scene": "partial",
+   "expect": {
+    "terminals": [
+     [
+      "X0",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X0",
+      "D",
+      "unbound",
+      null
+     ],
+     [
+      "X0",
+      "S",
+      "unbound",
+      null
+     ]
+    ],
+    "skipped": [
+     [
+      "X1",
+      "device-unbound"
+     ]
+    ],
+    "match": 1,
+    "mismatch": 0,
+    "unbound": 2
+   }
+  },
+  {
+   "name": "compare_pins · dsSwap",
+   "fn": "compare_pins",
+   "scene": "dsSwap",
+   "expect": {
+    "terminals": [
+     [
+      "X0",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X0",
+      "D",
+      "mismatch",
+      "vss"
+     ],
+     [
+      "X0",
+      "S",
+      "mismatch",
+      "y"
+     ],
+     [
+      "X1",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X1",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X1",
+      "S",
+      "match",
+      "vdd"
+     ]
+    ],
+    "skipped": [],
+    "match": 4,
+    "mismatch": 2,
+    "unbound": 0
+   }
+  },
+  {
+   "name": "compare_pins · nand",
+   "fn": "compare_pins",
+   "scene": "nand",
+   "expect": {
+    "terminals": [
+     [
+      "X0",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X0",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X0",
+      "S",
+      "match",
+      "n1"
+     ],
+     [
+      "X1",
+      "G",
+      "match",
+      "b"
+     ],
+     [
+      "X1",
+      "D",
+      "match",
+      "n1"
+     ],
+     [
+      "X1",
+      "S",
+      "match",
+      "vss"
+     ],
+     [
+      "X2",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X2",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X2",
+      "S",
+      "match",
+      "vdd"
+     ],
+     [
+      "X3",
+      "G",
+      "match",
+      "b"
+     ],
+     [
+      "X3",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X3",
+      "S",
+      "match",
+      "vdd"
+     ]
+    ],
+    "skipped": [],
+    "match": 12,
+    "mismatch": 0,
+    "unbound": 0
+   }
+  },
+  {
+   "name": "compare_pins · nandSwap",
+   "fn": "compare_pins",
+   "scene": "nandSwap",
+   "expect": {
+    "terminals": [
+     [
+      "X0",
+      "G",
+      "match",
+      "a"
+     ],
+     [
+      "X0",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X0",
+      "S",
+      "match",
+      "n1"
+     ],
+     [
+      "X1",
+      "G",
+      "match",
+      "b"
+     ],
+     [
+      "X1",
+      "D",
+      "match",
+      "n1"
+     ],
+     [
+      "X1",
+      "S",
+      "match",
+      "vss"
+     ],
+     [
+      "X2",
+      "G",
+      "mismatch",
+      "a"
+     ],
+     [
+      "X2",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X2",
+      "S",
+      "match",
+      "vdd"
+     ],
+     [
+      "X3",
+      "G",
+      "mismatch",
+      "b"
+     ],
+     [
+      "X3",
+      "D",
+      "match",
+      "y"
+     ],
+     [
+      "X3",
+      "S",
+      "match",
+      "vdd"
+     ]
+    ],
+    "skipped": [],
+    "match": 10,
+    "mismatch": 2,
+    "unbound": 0
+   }
+  },
+  {
+   "name": "compare_pins · empty",
+   "fn": "compare_pins",
+   "scene": "empty",
+   "expect": {
+    "terminals": [],
+    "skipped": [
+     [
+      "X0",
+      "device-unbound"
+     ],
+     [
+      "X1",
+      "device-unbound"
+     ]
+    ],
+    "match": 0,
+    "mismatch": 0,
+    "unbound": 0
+   }
+  },
+  {
+   "name": "pin_binding · no binding table raises",
+   "fn": "pin_binding",
+   "scene": "nobinding",
+   "raises": true
+  },
+  {
+   "name": "pin_binding · non-string entry raises",
+   "fn": "pin_binding",
+   "scene": "badtype",
+   "raises": true
+  }
+ ],
+ "viz": [
+  "tiny",
+  "wrongNet",
+  "missingVdd",
+  "nandSwap"
+ ]
+}

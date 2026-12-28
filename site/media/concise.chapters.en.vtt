@@ -1,0 +1,62 @@
+WEBVTT
+
+k01
+00:00:00.000 --> 00:00:11.000
+The problem · Opening
+
+k02
+00:00:11.000 --> 00:00:39.250
+The problem · Two netlists, two sets of names
+
+k03
+00:00:39.250 --> 00:01:01.600
+The problem · Input and output
+
+k04
+00:01:01.600 --> 00:01:18.100
+Core: copy and sort · Copy both maps
+
+k05
+00:01:18.100 --> 00:01:39.250
+Core: copy and sort · Sort and count
+
+k06
+00:01:39.250 --> 00:01:49.250
+Core: copy and sort · A count is not evidence
+
+k07
+00:01:49.250 --> 00:02:11.400
+Extension: validate and check · Extension: validate the table
+
+k08
+00:02:11.400 --> 00:02:39.550
+Extension: validate and check · Check every terminal
+
+k09
+00:02:39.550 --> 00:02:56.350
+Extension: validate and check · The execution table
+
+k10
+00:02:56.350 --> 00:03:13.950
+Wrong tables · One wrong name
+
+k11
+00:03:13.950 --> 00:03:36.800
+Wrong tables · Gaps, types, duplicates
+
+k12
+00:03:36.800 --> 00:03:55.450
+Why it works · Pseudocode
+
+k13
+00:03:55.450 --> 00:04:14.950
+Why it works · Why it can be trusted
+
+k14
+00:04:14.950 --> 00:04:42.800
+Why it works · Complexity
+
+k15
+00:04:42.800 --> 00:05:01.300
+Summary · Summary
+

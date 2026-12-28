@@ -1,0 +1,430 @@
+{
+ "id": "concise",
+ "kind": "voice",
+ "title": {
+  "zh": "精讲 · 引脚与名字绑定",
+  "en": "Concise · Pin and name binding"
+ },
+ "chapters": {
+  "01": {
+   "zh": "问题",
+   "en": "The problem"
+  },
+  "02": {
+   "zh": "核心：复制与排序",
+   "en": "Core: copy and sort"
+  },
+  "03": {
+   "zh": "扩展：验证与核对",
+   "en": "Extension: validate and check"
+  },
+  "04": {
+   "zh": "错例",
+   "en": "Wrong tables"
+  },
+  "05": {
+   "zh": "为什么对",
+   "en": "Why it works"
+  },
+  "06": {
+   "zh": "小结",
+   "en": "Summary"
+  }
+ },
+ "cues": [
+  {
+   "id": "k01",
+   "scene": "title",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "开场",
+    "en": "Opening"
+   },
+   "lines": [
+    {
+     "zh": "这一讲：LVS 里的引脚与名字绑定。",
+     "en": "This lesson: pin and name binding in LVS.",
+     "hold": 2.5
+    },
+    {
+     "zh": "我们先看源算法到底做了什么，再看要检查一张绑定表，还需要哪几步。",
+     "en": "First what the source algorithm actually does, then what else it takes to check a binding table.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "scene": "problem",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "两份网表，两套名字",
+    "en": "Two netlists, two sets of names"
+   },
+   "lines": [
+    {
+     "zh": "LVS 比较版图和原理图。提取后的版图有自己的名字：器件 X0、X1，网络 net_a、net_y、net_vss、net_vdd。",
+     "en": "LVS compares a layout with its schematic. The extracted layout has its own names: devices X0 and X1, nets net_a, net_y, net_vss and net_vdd.",
+     "hold": 3,
+     "speak_zh": "LVS 比较版图和原理图。提取后的版图有自己的名字：器件 X0、X1，网络 net a、net y、net vss、net vdd。",
+     "speak_en": "LVS compares a layout with its schematic. The extracted layout has its own names: devices X0 and X1, nets net a, net y, net vss and net vdd."
+    },
+    {
+     "zh": "原理图里，同样的东西叫 mn1、mp1，以及 a、y、vss、vdd。",
+     "en": "In the schematic the same things are called mn1 and mp1, and a, y, vss and vdd.",
+     "hold": 3
+    },
+    {
+     "zh": "要逐个端子比较，先得知道谁对应谁。",
+     "en": "To compare terminal by terminal, we first need to know what corresponds to what.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "scene": "contract",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "输入与输出",
+    "en": "Input and output"
+   },
+   "lines": [
+    {
+     "zh": "输入：一张已经提供的绑定表，包含器件映射和网络映射，方向是版图 id 到原理图名。",
+     "en": "Input: a binding table that is already supplied, with a device map and a net map, pointing from layout id to schematic name.",
+     "hold": 3
+    },
+    {
+     "zh": "输出：两个映射的副本，按键排序的对，以及两个计数。",
+     "en": "Output: copies of both maps, their pairs sorted by key, and two counts.",
+     "hold": 3
+    },
+    {
+     "zh": "它不推断对应关系，不识别几何，也不证明两个电路等价。",
+     "en": "It infers no correspondence, recognises no geometry, and proves no equivalence.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "scene": "copy",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "复制两张表",
+    "en": "Copy both maps"
+   },
+   "lines": [
+    {
+     "zh": "第一步，复制器件表：X0 → mn1，X1 → mp1。",
+     "en": "Step one, copy the device map: X0 → mn1, X1 → mp1.",
+     "hold": 3,
+     "speak_zh": "第一步，复制器件表：X0 对应 mn1，X1 对应 mp1。",
+     "speak_en": "Step one, copy the device map: X0 to mn1, X1 to mp1."
+    },
+    {
+     "zh": "第二步，复制网络表：四项，包括两个电源 net_vss 和 net_vdd。",
+     "en": "Step two, copy the net map: four entries, including both supplies, net_vss and net_vdd.",
+     "hold": 3,
+     "speak_zh": "第二步，复制网络表：四项，包括两个电源 net vss 和 net vdd。",
+     "speak_en": "Step two, copy the net map: four entries, including both supplies, net vss and net vdd."
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "scene": "sort",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "排序与计数",
+    "en": "Sort and count"
+   },
+   "lines": [
+    {
+     "zh": "第三步，按键排序。net_vdd 排在 net_vss 前面，因为 d 在 s 之前。",
+     "en": "Step three, sort by key. net_vdd comes before net_vss, because d comes before s.",
+     "hold": 3,
+     "speak_zh": "第三步，按键排序。net vdd 排在 net vss 前面，因为 d 在 s 之前。",
+     "speak_en": "Step three, sort by key. net vdd comes before net vss, because d comes before s."
+    },
+    {
+     "zh": "排序只改变显示顺序，不改变任何一项的含义。",
+     "en": "Sorting changes the display order only, never what an entry means.",
+     "hold": 2.5
+    },
+    {
+     "zh": "结果：2 个器件对，4 个网络对。这就是源算法的全部工作。",
+     "en": "Result: 2 device pairs and 4 net pairs. That is everything the source algorithm does.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "scene": "corewrong",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "计数不是证据",
+    "en": "A count is not evidence"
+   },
+   "lines": [
+    {
+     "zh": "把 net_y 错写成 a，核心照样返回 4 个网络对。",
+     "en": "Write a for net_y by mistake, and the core still returns 4 net pairs.",
+     "hold": 3,
+     "speak_zh": "把 net y 错写成 a，核心照样返回 4 个网络对。",
+     "speak_en": "Write a for net y by mistake, and the core still returns 4 net pairs."
+    },
+    {
+     "zh": "所以 4 这个计数，本身不能说明表是对的。",
+     "en": "So the count 4, by itself, says nothing about whether the table is right.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "scene": "validate",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "扩展：验证这张表",
+    "en": "Extension: validate the table"
+   },
+   "lines": [
+    {
+     "zh": "教学扩展：先一次性建好四个集合，版图器件、原理图器件、版图网络、原理图网络。",
+     "en": "The teaching extension first builds four sets once: layout devices, schematic devices, layout nets and schematic nets.",
+     "hold": 3
+    },
+    {
+     "zh": "再检查每一项：键存在吗？值存在吗？值有没有被别的项占用？",
+     "en": "Then each entry: does the key exist? Does the value exist? Is the value already taken by another entry?",
+     "hold": 3
+    },
+    {
+     "zh": "最后看覆盖：每个版图 id 都有一项，每个原理图名都被指到。",
+     "en": "Finally coverage: every layout id has an entry and every schematic name is hit.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "scene": "terminals",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "逐个端子核对",
+    "en": "Check every terminal"
+   },
+   "lines": [
+    {
+     "zh": "然后逐个端子核对。X0 的栅极接 net_a，查表得 a；原理图里 mn1 的栅极也是 a：一致。",
+     "en": "Then every terminal. X0's gate is on net_a; the table gives a; mn1's gate in the schematic is a: a match.",
+     "hold": 3,
+     "speak_zh": "然后逐个端子核对。X0 的栅极接 net a，查表得 a；原理图里 mn1 的栅极也是 a：一致。",
+     "speak_en": "Then every terminal. X0's gate is on net a; the table gives a; mn1's gate in the schematic is a: a match."
+    },
+    {
+     "zh": "X0 的漏极 net_y 得 y，源极 net_vss 得 vss，都和 mn1 一致。",
+     "en": "X0's drain net_y gives y and its source net_vss gives vss, both matching mn1.",
+     "hold": 3,
+     "speak_zh": "X0 的漏极 net y 得 y，源极 net vss 得 vss，都和 mn1 一致。",
+     "speak_en": "X0's drain net y gives y and its source net vss gives vss, both matching mn1."
+    },
+    {
+     "zh": "X1 同样三项，包括电源 net_vdd 得 vdd。六个端子，全部一致。",
+     "en": "X1 the same three, including the supply net_vdd, which gives vdd. Six terminals, all matching.",
+     "hold": 3,
+     "speak_zh": "X1 同样三项，包括电源 net vdd 得 vdd。六个端子，全部一致。",
+     "speak_en": "X1 the same three, including the supply net vdd, which gives vdd. Six terminals, all matching."
+    }
+   ]
+  },
+  {
+   "id": "k09",
+   "scene": "table",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "执行表",
+    "en": "The execution table"
+   },
+   "lines": [
+    {
+     "zh": "这是完整的执行表：每行一个端子，写着版图网络、查表结果和原理图期望。",
+     "en": "Here is the full execution table: one row per terminal, with the layout net, the lookup result and the schematic expectation.",
+     "hold": 3
+    },
+    {
+     "zh": "器件对的类型先比较：nmos 对 nmos，pmos 对 pmos，然后才比较引脚。",
+     "en": "Device types are compared first: nmos with nmos, pmos with pmos, and only then the pins.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k10",
+   "scene": "wrong",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "错一个名字",
+    "en": "One wrong name"
+   },
+   "lines": [
+    {
+     "zh": "回到错例 net_y → a。验证先报出：a 被两项占用，y 没有被指到。",
+     "en": "Back to the wrong table, net_y → a. Validation reports first: a is taken twice, and y is never hit.",
+     "hold": 3,
+     "speak_zh": "回到错例 net y 对应 a。验证先报出：a 被两项占用，y 没有被指到。",
+     "speak_en": "Back to the wrong table, net y to a. Validation reports first: a is taken twice, and y is never hit."
+    },
+    {
+     "zh": "端子核对在 X0.D 和 X1.D 发现不一致：查表得 a，原理图要的是 y。",
+     "en": "The terminal check finds mismatches at X0.D and X1.D: the table gives a, the schematic expects y.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k11",
+   "scene": "cases",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "缺项、类型、重复",
+    "en": "Gaps, types, duplicates"
+   },
+   "lines": [
+    {
+     "zh": "漏掉 net_vdd：X1 的源极查不到，记为未绑定，结论是不完整，不是通过。",
+     "en": "Leave out net_vdd: X1's source finds nothing, it is unbound, and the verdict is incomplete, not a pass.",
+     "hold": 3,
+     "speak_zh": "漏掉 net vdd：X1 的源极查不到，记为未绑定，结论是不完整，不是通过。",
+     "speak_en": "Leave out net vdd: X1's source finds nothing, it is unbound, and the verdict is incomplete, not a pass."
+    },
+    {
+     "zh": "X0 绑到 mp1：nmos 对 pmos，类型不符，这一对的引脚比较被跳过。",
+     "en": "Bind X0 to mp1: an nmos against a pmos, the types differ, and that pair's pins are skipped.",
+     "hold": 3
+    },
+    {
+     "zh": "两个版图器件都指向 mn1：违反本例的一对一要求。",
+     "en": "Point both layout devices at mn1: that breaks this example's one-to-one rule.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k12",
+   "scene": "pseudo",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "伪代码",
+    "en": "Pseudocode"
+   },
+   "lines": [
+    {
+     "zh": "伪代码第一到六行是核心：读表、复制、排序、返回。",
+     "en": "Pseudocode lines one to six are the core: read, copy, sort, return.",
+     "hold": 3
+    },
+    {
+     "zh": "第七到九行建集合、查每一项、看覆盖。",
+     "en": "Lines seven to nine build the sets, check each entry and check coverage.",
+     "hold": 3
+    },
+    {
+     "zh": "第十到十二行比较类型和每个引脚，第十三行给出结论。",
+     "en": "Lines ten to twelve compare the types and every pin, and line thirteen gives the verdict.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k13",
+   "scene": "proof",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "为什么可信",
+    "en": "Why it can be trusted"
+   },
+   "lines": [
+    {
+     "zh": "每个端子只比较一次；未知、重复、缺项和类型错误，各自独立报告，不会互相掩盖。",
+     "en": "Each terminal is compared exactly once; unknown names, duplicates, gaps and type errors are reported separately and never hide each other.",
+     "hold": 3
+    },
+    {
+     "zh": "通过只说明：在这个模型下，这张表让每个端子的名字都对上。它不是完整的 LVS 等价证明。",
+     "en": "A pass only says that, in this model, the table makes every terminal's names agree. It is not a full LVS equivalence proof.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k14",
+   "scene": "complexity",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "复杂度",
+    "en": "Complexity"
+   },
+   "lines": [
+    {
+     "zh": "核心复制是 O(D + B)，排序 O(D log D + B log B)；源代码还会深拷贝整个设计，O(S)。",
+     "en": "The core copy is O(D + B), the sort O(D log D + B log B); the source code also deep-copies the whole design, O(S).",
+     "hold": 3,
+     "speak_zh": "核心复制是 O D 加 B，排序 O D log D 加 B log B；源代码还会深拷贝整个设计，O S。",
+     "speak_en": "The core copy is order D plus B, the sort order D log D plus B log B; the source code also deep-copies the whole design, order S."
+    },
+    {
+     "zh": "扩展只建一次集合，O(S)；之后每次查询期望 O(1)，所有项和端子合计 O(D + B + T)。",
+     "en": "The extension builds its sets once, O(S); each lookup is then expected O(1), so all entries and terminals cost O(D + B + T).",
+     "hold": 3,
+     "speak_zh": "扩展只建一次集合，O S；之后每次查询期望 O 1，所有项和端子合计 O D 加 B 加 T。",
+     "speak_en": "The extension builds its sets once, order S; each lookup is then expected order 1, so all entries and terminals cost order D plus B plus T."
+    },
+    {
+     "zh": "画图、日志和动画，不算进算法的复杂度。",
+     "en": "Drawing, logging and animation are not part of the algorithm's complexity.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "k15",
+   "scene": "takeaway",
+   "chapter": "06",
+   "layout": "board",
+   "title": {
+    "zh": "小结",
+    "en": "Summary"
+   },
+   "lines": [
+    {
+     "zh": "核心只复制和排序一张已有的表；它不会发现错名，也不会补全漏项。",
+     "en": "The core only copies and sorts a table that already exists; it never notices a wrong name and never fills a gap.",
+     "hold": 3
+    },
+    {
+     "zh": "要相信这张表，就要验证名字、覆盖和类型，再逐个端子核对。去实验台亲手试一试。",
+     "en": "To trust the table, validate names, coverage and types, then check every terminal. Try it yourself in the lab.",
+     "hold": 3
+    }
+   ]
+  }
+ ]
+}

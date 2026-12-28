@@ -1,0 +1,2926 @@
+{
+ "version": 1,
+ "model": "lvs-pin-binding/1",
+ "source": {
+  "repo": "yongfu-li/eda-learning",
+  "commit": "003bcd49e3794e6cfd2680181cdbd347d673ad07",
+  "path": "courses/learn_lvs/common/tiny_lvs.json",
+  "licence": "CC BY 4.0"
+ },
+ "answers": {
+  "nor": {
+   "devices": {
+    "M1": "mpa",
+    "M2": "mpb",
+    "M3": "mna",
+    "M4": "mnb"
+   },
+   "nets": {
+    "n10": "p1",
+    "n11": "vdd",
+    "n12": "a",
+    "n13": "b",
+    "n14": "y",
+    "n15": "vss"
+   }
+  }
+ },
+ "scenes": {
+  "tiny": {
+   "title": {
+    "zh": "源课程的反相器：X0、X1 与四个网络",
+    "en": "The source inverter: X0, X1 and four nets"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mn1",
+      "X1": "mp1"
+     },
+     "nets": {
+      "net_a": "a",
+      "net_y": "y",
+      "net_vss": "vss",
+      "net_vdd": "vdd"
+     }
+    }
+   },
+   "note": {
+    "zh": "提供的绑定表完整且正确：2 个器件对、4 个网络对。",
+    "en": "The supplied table is complete and correct: 2 device pairs, 4 net pairs."
+   }
+  },
+  "wrongNet": {
+   "title": {
+    "zh": "错绑一个网络：net_y → a",
+    "en": "One wrong net: net_y → a"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mn1",
+      "X1": "mp1"
+     },
+     "nets": {
+      "net_a": "a",
+      "net_y": "a",
+      "net_vss": "vss",
+      "net_vdd": "vdd"
+     }
+    }
+   },
+   "note": {
+    "zh": "核心照样复制出 4 个网络对；检查在 X0.D 和 X1.D 发现不一致。",
+    "en": "The core still copies 4 net pairs; the check finds mismatches at X0.D and X1.D."
+   }
+  },
+  "missingVdd": {
+   "title": {
+    "zh": "漏绑电源：没有 net_vdd",
+    "en": "Missing supply: no net_vdd"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mn1",
+      "X1": "mp1"
+     },
+     "nets": {
+      "net_a": "a",
+      "net_y": "y",
+      "net_vss": "vss"
+     }
+    }
+   },
+   "note": {
+    "zh": "只有 3 个网络对：不完整，不是一个“更短的正确表”。",
+    "en": "Only 3 net pairs: incomplete, not a shorter correct table."
+   }
+  },
+  "typeSwap": {
+   "title": {
+    "zh": "器件类型不符：X0 → mp1",
+    "en": "Type mismatch: X0 → mp1"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mp1",
+      "X1": "mn1"
+     },
+     "nets": {
+      "net_a": "a",
+      "net_y": "y",
+      "net_vss": "vss",
+      "net_vdd": "vdd"
+     }
+    }
+   },
+   "note": {
+    "zh": "nmos 绑到 pmos：引脚比较被跳过。",
+    "en": "An nmos bound to a pmos: the pin comparison is skipped."
+   }
+  },
+  "dupDevice": {
+   "title": {
+    "zh": "两个版图器件指向同一个：X0、X1 → mn1",
+    "en": "Two layout devices on one target: X0, X1 → mn1"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mn1",
+      "X1": "mn1"
+     },
+     "nets": {
+      "net_a": "a",
+      "net_y": "y",
+      "net_vss": "vss",
+      "net_vdd": "vdd"
+     }
+    }
+   },
+   "note": {
+    "zh": "违反本例的一对一要求；mp1 没有被绑到。",
+    "en": "Breaks this fixture's one-to-one rule; mp1 is never targeted."
+   }
+  },
+  "unknownId": {
+   "title": {
+    "zh": "目标名字不存在：net_vdd → vcc",
+    "en": "Target does not exist: net_vdd → vcc"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mn1",
+      "X1": "mp1"
+     },
+     "nets": {
+      "net_a": "a",
+      "net_y": "y",
+      "net_vss": "vss",
+      "net_vdd": "vcc"
+     }
+    }
+   },
+   "note": {
+    "zh": "vcc 不在原理图里：给出验证错误，而不是查找异常。",
+    "en": "vcc is not in the schematic: a validation error, not a lookup exception."
+   }
+  },
+  "caseSens": {
+   "title": {
+    "zh": "大小写不同：net_A ≠ net_a",
+    "en": "Case differs: net_A ≠ net_a"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mn1",
+      "X1": "mp1"
+     },
+     "nets": {
+      "net_A": "a",
+      "net_y": "y",
+      "net_vss": "vss",
+      "net_vdd": "vdd"
+     }
+    }
+   },
+   "note": {
+    "zh": "标识符区分大小写：net_A 未知，net_a 未绑定。",
+    "en": "Identifiers are case-sensitive: net_A is unknown and net_a is unbound."
+   }
+  },
+  "reversed": {
+   "title": {
+    "zh": "方向写反：schematic → layout",
+    "en": "Direction reversed: schematic → layout"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "mn1": "X0",
+      "mp1": "X1"
+     },
+     "nets": {
+      "a": "net_a",
+      "y": "net_y",
+      "vss": "net_vss",
+      "vdd": "net_vdd"
+     }
+    }
+   },
+   "note": {
+    "zh": "查表方向是 layout_id → schematic_name；写反后每一项都是未知。",
+    "en": "Lookup goes layout_id → schematic_name; reversed, every entry is unknown."
+   }
+  },
+  "swapIO": {
+   "title": {
+    "zh": "输入输出对调：net_a → y，net_y → a",
+    "en": "Input and output swapped: net_a → y, net_y → a"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mn1",
+      "X1": "mp1"
+     },
+     "nets": {
+      "net_a": "y",
+      "net_y": "a",
+      "net_vss": "vss",
+      "net_vdd": "vdd"
+     }
+    }
+   },
+   "note": {
+    "zh": "完整、一对一、类型都对，但 4 个端子不一致。",
+    "en": "Complete, one-to-one and type-correct, yet 4 terminals disagree."
+   }
+  },
+  "empty": {
+   "title": {
+    "zh": "空表",
+    "en": "Empty tables"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {},
+     "nets": {}
+    }
+   },
+   "note": {
+    "zh": "空表就是空结果：0 个对，不会自动推断。",
+    "en": "Empty in, empty out: 0 pairs, nothing is inferred."
+   }
+  },
+  "partial": {
+   "title": {
+    "zh": "进行中的草稿：只绑了 X0 和 net_a",
+    "en": "A draft in progress: only X0 and net_a"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mn1"
+     },
+     "nets": {
+      "net_a": "a"
+     }
+    }
+   },
+   "note": {
+    "zh": "部分绑定是学习过程中的中间状态，显示为“不完整”。",
+    "en": "A partial binding is an intermediate learning state, shown as incomplete."
+   }
+  },
+  "keyOrder": {
+   "title": {
+    "zh": "同一张表，换个书写顺序",
+    "en": "The same table written in another order"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vss"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X1": "mp1",
+      "X0": "mn1"
+     },
+     "nets": {
+      "net_vdd": "vdd",
+      "net_y": "y",
+      "net_vss": "vss",
+      "net_a": "a"
+     }
+    }
+   },
+   "note": {
+    "zh": "排序后的对和结论都与原表相同。",
+    "en": "The sorted pairs and the verdict are the same as for the original table."
+   }
+  },
+  "dsSwap": {
+   "title": {
+    "zh": "提取时 D、S 标反：X0 的 D = net_vss",
+    "en": "Extraction swapped D and S: X0's D = net_vss"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mn1",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mp1",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "layers": [
+      "DIFF",
+      "POLY",
+      "M1",
+      "NPLUS",
+      "PPLUS"
+     ],
+     "shapes": [
+      {
+       "id": "ndiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pdiff",
+       "layer": "DIFF",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "poly",
+       "layer": "POLY",
+       "x0": 5,
+       "y0": 1,
+       "x1": 7,
+       "y1": 15
+      },
+      {
+       "id": "nplus",
+       "layer": "NPLUS",
+       "x0": 2,
+       "y0": 2,
+       "x1": 10,
+       "y1": 6
+      },
+      {
+       "id": "pplus",
+       "layer": "PPLUS",
+       "x0": 2,
+       "y0": 10,
+       "x1": 10,
+       "y1": 14
+      },
+      {
+       "id": "m1_a",
+       "layer": "M1",
+       "x0": 5,
+       "y0": 7,
+       "x1": 7,
+       "y1": 9
+      },
+      {
+       "id": "m1_y",
+       "layer": "M1",
+       "x0": 8,
+       "y0": 4,
+       "x1": 14,
+       "y1": 12
+      },
+      {
+       "id": "m1_vss",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 2,
+       "x1": 3,
+       "y1": 6
+      },
+      {
+       "id": "m1_vdd",
+       "layer": "M1",
+       "x0": 0,
+       "y0": 10,
+       "x1": 3,
+       "y1": 14
+      }
+     ],
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_vss",
+        "S": "net_y"
+       },
+       "from_shapes": [
+        "ndiff",
+        "poly",
+        "nplus"
+       ]
+      },
+      {
+       "id": "X1",
+       "type": "pmos",
+       "pins": {
+        "G": "net_a",
+        "D": "net_y",
+        "S": "net_vdd"
+       },
+       "from_shapes": [
+        "pdiff",
+        "poly",
+        "pplus"
+       ]
+      }
+     ],
+     "nets": {
+      "net_a": {
+       "shapes": [
+        "poly",
+        "m1_a"
+       ],
+       "port": "a"
+      },
+      "net_y": {
+       "shapes": [
+        "m1_y"
+       ],
+       "port": "y"
+      },
+      "net_vss": {
+       "shapes": [
+        "m1_vss",
+        "ndiff"
+       ],
+       "port": "vss"
+      },
+      "net_vdd": {
+       "shapes": [
+        "m1_vdd",
+        "pdiff"
+       ],
+       "port": "vdd"
+      }
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mn1",
+      "X1": "mp1"
+     },
+     "nets": {
+      "net_a": "a",
+      "net_y": "y",
+      "net_vss": "vss",
+      "net_vdd": "vdd"
+     }
+    }
+   },
+   "note": {
+    "zh": "MOS 的 D、S 在电学上可互换，但本模型固定标签比较，会报 2 处不一致。",
+    "en": "MOS drain and source are interchangeable electrically, but this model compares fixed labels and reports 2 mismatches."
+   }
+  },
+  "nand": {
+   "title": {
+    "zh": "更大的例子：二输入与非门 NAND2",
+    "en": "A larger example: a two-input NAND"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "b": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mna",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "n1"
+       }
+      },
+      {
+       "id": "mnb",
+       "type": "nmos",
+       "pins": {
+        "G": "b",
+        "D": "n1",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mpa",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      },
+      {
+       "id": "mpb",
+       "type": "pmos",
+       "pins": {
+        "G": "b",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_3",
+        "D": "net_1",
+        "S": "net_6"
+       }
+      },
+      {
+       "id": "X1",
+       "type": "nmos",
+       "pins": {
+        "G": "net_4",
+        "D": "net_6",
+        "S": "net_2"
+       }
+      },
+      {
+       "id": "X2",
+       "type": "pmos",
+       "pins": {
+        "G": "net_3",
+        "D": "net_1",
+        "S": "net_5"
+       }
+      },
+      {
+       "id": "X3",
+       "type": "pmos",
+       "pins": {
+        "G": "net_4",
+        "D": "net_1",
+        "S": "net_5"
+       }
+      }
+     ],
+     "nets": {
+      "net_1": {
+       "port": "y"
+      },
+      "net_2": {
+       "port": "vss"
+      },
+      "net_3": {
+       "port": "a"
+      },
+      "net_4": {
+       "port": "b"
+      },
+      "net_5": {
+       "port": "vdd"
+      },
+      "net_6": {}
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mna",
+      "X1": "mnb",
+      "X2": "mpa",
+      "X3": "mpb"
+     },
+     "nets": {
+      "net_1": "y",
+      "net_2": "vss",
+      "net_3": "a",
+      "net_4": "b",
+      "net_5": "vdd",
+      "net_6": "n1"
+     }
+    }
+   },
+   "note": {
+    "zh": "4 个器件、6 个网络（含内部节点 n1），12 个端子全部一致。",
+    "en": "4 devices, 6 nets (including the internal node n1), all 12 terminals agree."
+   }
+  },
+  "nandSwap": {
+   "title": {
+    "zh": "NAND2：两个 PMOS 绑反",
+    "en": "NAND2: the two PMOS bound crosswise"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "b": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mna",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "n1"
+       }
+      },
+      {
+       "id": "mnb",
+       "type": "nmos",
+       "pins": {
+        "G": "b",
+        "D": "n1",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mpa",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vdd"
+       }
+      },
+      {
+       "id": "mpb",
+       "type": "pmos",
+       "pins": {
+        "G": "b",
+        "D": "y",
+        "S": "vdd"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "devices": [
+      {
+       "id": "X0",
+       "type": "nmos",
+       "pins": {
+        "G": "net_3",
+        "D": "net_1",
+        "S": "net_6"
+       }
+      },
+      {
+       "id": "X1",
+       "type": "nmos",
+       "pins": {
+        "G": "net_4",
+        "D": "net_6",
+        "S": "net_2"
+       }
+      },
+      {
+       "id": "X2",
+       "type": "pmos",
+       "pins": {
+        "G": "net_3",
+        "D": "net_1",
+        "S": "net_5"
+       }
+      },
+      {
+       "id": "X3",
+       "type": "pmos",
+       "pins": {
+        "G": "net_4",
+        "D": "net_1",
+        "S": "net_5"
+       }
+      }
+     ],
+     "nets": {
+      "net_1": {
+       "port": "y"
+      },
+      "net_2": {
+       "port": "vss"
+      },
+      "net_3": {
+       "port": "a"
+      },
+      "net_4": {
+       "port": "b"
+      },
+      "net_5": {
+       "port": "vdd"
+      },
+      "net_6": {}
+     }
+    },
+    "binding": {
+     "devices": {
+      "X0": "mna",
+      "X1": "mnb",
+      "X2": "mpb",
+      "X3": "mpa"
+     },
+     "nets": {
+      "net_1": "y",
+      "net_2": "vss",
+      "net_3": "a",
+      "net_4": "b",
+      "net_5": "vdd",
+      "net_6": "n1"
+     }
+    }
+   },
+   "note": {
+    "zh": "类型相同、表也完整，但两个栅极端子不一致。",
+    "en": "Types agree and the table is complete, but two gate terminals disagree."
+   }
+  },
+  "nor": {
+   "title": {
+    "zh": "迁移：二输入或非门 NOR2（自己绑定）",
+    "en": "Transfer: a two-input NOR (bind it yourself)"
+   },
+   "design": {
+    "schematic": {
+     "ports": {
+      "a": "input",
+      "b": "input",
+      "y": "output",
+      "vdd": "power",
+      "vss": "ground"
+     },
+     "devices": [
+      {
+       "id": "mna",
+       "type": "nmos",
+       "pins": {
+        "G": "a",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mnb",
+       "type": "nmos",
+       "pins": {
+        "G": "b",
+        "D": "y",
+        "S": "vss"
+       }
+      },
+      {
+       "id": "mpa",
+       "type": "pmos",
+       "pins": {
+        "G": "a",
+        "D": "p1",
+        "S": "vdd"
+       }
+      },
+      {
+       "id": "mpb",
+       "type": "pmos",
+       "pins": {
+        "G": "b",
+        "D": "y",
+        "S": "p1"
+       }
+      }
+     ]
+    },
+    "layout": {
+     "devices": [
+      {
+       "id": "M1",
+       "type": "pmos",
+       "pins": {
+        "G": "n12",
+        "D": "n10",
+        "S": "n11"
+       }
+      },
+      {
+       "id": "M2",
+       "type": "pmos",
+       "pins": {
+        "G": "n13",
+        "D": "n14",
+        "S": "n10"
+       }
+      },
+      {
+       "id": "M3",
+       "type": "nmos",
+       "pins": {
+        "G": "n12",
+        "D": "n14",
+        "S": "n15"
+       }
+      },
+      {
+       "id": "M4",
+       "type": "nmos",
+       "pins": {
+        "G": "n13",
+        "D": "n14",
+        "S": "n15"
+       }
+      }
+     ],
+     "nets": {
+      "n10": {},
+      "n11": {
+       "port": "vdd"
+      },
+      "n12": {
+       "port": "a"
+      },
+      "n13": {
+       "port": "b"
+      },
+      "n14": {
+       "port": "y"
+      },
+      "n15": {
+       "port": "vss"
+      }
+     }
+    },
+    "binding": {
+     "devices": {},
+     "nets": {}
+    }
+   },
+   "note": {
+    "zh": "从空表开始；版图器件名、网络名都与原理图无关。",
+    "en": "Start from empty tables; no layout name hints at the schematic name."
+   }
+  }
+ }
+}

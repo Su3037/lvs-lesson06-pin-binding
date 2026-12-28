@@ -1,0 +1,284 @@
+{
+ "concise-k01-1-zh": {
+  "text": "这一讲：LVS 里的引脚与名字绑定。",
+  "sha256": "8e4ad4aba42fb55c7040c91764ba35d97c853e5dba38bcfca9a30113ff4a93df",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k01-2-zh": {
+  "text": "我们先看源算法到底做了什么，再看要检查一张绑定表，还需要哪几步。",
+  "sha256": "ade525e6812dab6bea87bd5ac66f4c31bffb0ccb19ffc30d3ddc9ec8bc2f629a",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k02-1-zh": {
+  "text": "LVS 比较版图和原理图。提取后的版图有自己的名字：器件 X0、X1，网络 net a、net y、net vss、net vdd。",
+  "sha256": "d59a58b1ac1c8addc87ff3fe112346d04908f623e466abdd476210e4617b9cf2",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k02-2-zh": {
+  "text": "原理图里，同样的东西叫 mn1、mp1，以及 a、y、vss、vdd。",
+  "sha256": "1ad34393309020afe38ae3e5805355f58433668c36b373bd8397f835b1fb3afa",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k02-3-zh": {
+  "text": "要逐个端子比较，先得知道谁对应谁。",
+  "sha256": "88605b71800fa359a8f34e7cd979d1b19e47041acdd7d4a98f593748f390da3f",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k03-1-zh": {
+  "text": "输入：一张已经提供的绑定表，包含器件映射和网络映射，方向是版图 id 到原理图名。",
+  "sha256": "9a0f21518c6004d373db8b013989a660348ba6bafbbbe36d00c1aee5c907a058",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k03-2-zh": {
+  "text": "输出：两个映射的副本，按键排序的对，以及两个计数。",
+  "sha256": "4c077bea7e1d01d6ca6c71dc7220f4b6100f7180cf885285cd0300ad5ff4784c",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k03-3-zh": {
+  "text": "它不推断对应关系，不识别几何，也不证明两个电路等价。",
+  "sha256": "5f703e4f811e61949c4922a4ec28d2da6c14ecfcafebc6d000fee392e556d38d",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k04-1-zh": {
+  "text": "第一步，复制器件表：X0 对应 mn1，X1 对应 mp1。",
+  "sha256": "cecedf96d915a7dfe46f889d0a9486c5d1c77d53643cd60b44e4f9e00e241f18",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k04-2-zh": {
+  "text": "第二步，复制网络表：四项，包括两个电源 net vss 和 net vdd。",
+  "sha256": "6e70a48476b9da372fd4efae2b2c7c72624aff50228c807cbb55c787041454b8",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k05-1-zh": {
+  "text": "第三步，按键排序。net vdd 排在 net vss 前面，因为 d 在 s 之前。",
+  "sha256": "4bde1f32311283667e2382afe8bdc28c4fd8b0a9031d3c5f4fbc10079d97164b",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k05-2-zh": {
+  "text": "排序只改变显示顺序，不改变任何一项的含义。",
+  "sha256": "a475c3bf96a1942cc230d44da72976d8a16ac669222e7fc0b52da8cb1ee91ff5",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k05-3-zh": {
+  "text": "结果：2 个器件对，4 个网络对。这就是源算法的全部工作。",
+  "sha256": "493f9d4a18643e8e5c91affc7b25ba48748e5bb4501aa4f2fda104a275b71eb3",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k06-1-zh": {
+  "text": "把 net y 错写成 a，核心照样返回 4 个网络对。",
+  "sha256": "7680faa284ca2b8a13477b90dc650137a99e90443ab51a4ed5961198cdc87a07",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k06-2-zh": {
+  "text": "所以 4 这个计数，本身不能说明表是对的。",
+  "sha256": "daffda32b3a6d5fc5fc49dbf18e41826702363cd77de48675d24f8664294b950",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k07-1-zh": {
+  "text": "教学扩展：先一次性建好四个集合，版图器件、原理图器件、版图网络、原理图网络。",
+  "sha256": "921aa5f1f6c3fdfe1c307900533eb3d1cfbbe2e29c8a6614212aebd133224db7",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k07-2-zh": {
+  "text": "再检查每一项：键存在吗？值存在吗？值有没有被别的项占用？",
+  "sha256": "8dbd4f51ab43da3e6d0dec977482cef1427bcfe1853e161a4eeed7f39c7202b4",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k07-3-zh": {
+  "text": "最后看覆盖：每个版图 id 都有一项，每个原理图名都被指到。",
+  "sha256": "4df3a6292e9c170e15fd557320b88f44ed8b94d9bdc0b098be4989b301179b37",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k08-1-zh": {
+  "text": "然后逐个端子核对。X0 的栅极接 net a，查表得 a；原理图里 mn1 的栅极也是 a：一致。",
+  "sha256": "4c9b254a64d09cd2e5dcf218d07ac297fc7a714e781d7fca86a142b0b3388b8d",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k08-2-zh": {
+  "text": "X0 的漏极 net y 得 y，源极 net vss 得 vss，都和 mn1 一致。",
+  "sha256": "26c281cc612092a71d8a3cba27ed9382fd4c99c003060ec7bb2fba6f4ced09b0",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k08-3-zh": {
+  "text": "X1 同样三项，包括电源 net vdd 得 vdd。六个端子，全部一致。",
+  "sha256": "d2fd92bf6c500ad8171b9f8ff34b16a5d27567ffb4454effdf99b947c1b0b41e",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k09-1-zh": {
+  "text": "这是完整的执行表：每行一个端子，写着版图网络、查表结果和原理图期望。",
+  "sha256": "1ca5214cd2402f46af5b1fe1b4978427148d7bee24fdcff1ebc03d7a0eafd61c",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k09-2-zh": {
+  "text": "器件对的类型先比较：nmos 对 nmos，pmos 对 pmos，然后才比较引脚。",
+  "sha256": "562a7f33c443fe69532bada08311ca1dee1998afa78aaf14dcf178f2427b1169",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k10-1-zh": {
+  "text": "回到错例 net y 对应 a。验证先报出：a 被两项占用，y 没有被指到。",
+  "sha256": "ce680df048d06b65827105921d868f9162b130f67646986cc9cdb4d108ccffd2",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k10-2-zh": {
+  "text": "端子核对在 X0.D 和 X1.D 发现不一致：查表得 a，原理图要的是 y。",
+  "sha256": "a262f4b2e87ee7d9bdfb3c3237bd7586dbe1b1b1aa6fa0fe4f8364cfbc42a370",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k11-1-zh": {
+  "text": "漏掉 net vdd：X1 的源极查不到，记为未绑定，结论是不完整，不是通过。",
+  "sha256": "afdd25119b27cd04b3ab993087e2a85904e4068fe0d4af4d5302d2d8b1394f35",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k11-2-zh": {
+  "text": "X0 绑到 mp1：nmos 对 pmos，类型不符，这一对的引脚比较被跳过。",
+  "sha256": "1595995babcf98b830f8c8f8f2aa44ad7f8d4b8068a22acb10adf752447150c0",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k11-3-zh": {
+  "text": "两个版图器件都指向 mn1：违反本例的一对一要求。",
+  "sha256": "4b9d4285d8d48610166ffed05dd9cbf1f07e2de21a3a8ae85aa8288ad73b2891",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k12-1-zh": {
+  "text": "伪代码第一到六行是核心：读表、复制、排序、返回。",
+  "sha256": "1feb6e4cd96de09c5e756e8d4e9ef438f4c78f9d90ea4a006cf5ddd520a5a26b",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k12-2-zh": {
+  "text": "第七到九行建集合、查每一项、看覆盖。",
+  "sha256": "f8ca2fbabd0ac36aaaceff4a3040cac3e5d671a9a94f87bb4c455cde8ed510ff",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k12-3-zh": {
+  "text": "第十到十二行比较类型和每个引脚，第十三行给出结论。",
+  "sha256": "f671a0b3f4b03475e91582563f629ccb3c6c95dc0ef0cfcf88827d9f377224e3",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k13-1-zh": {
+  "text": "每个端子只比较一次；未知、重复、缺项和类型错误，各自独立报告，不会互相掩盖。",
+  "sha256": "8a130cdc8ca81ea53506ad6644eef9e3860e41301002f9a95d2c88f1885e27b4",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k13-2-zh": {
+  "text": "通过只说明：在这个模型下，这张表让每个端子的名字都对上。它不是完整的 LVS 等价证明。",
+  "sha256": "c31641144086d59b54c8a52e228d2ea95cd08beab5a8abdccd578e6150c50503",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k14-1-zh": {
+  "text": "核心复制是 O D 加 B，排序 O D log D 加 B log B；源代码还会深拷贝整个设计，O S。",
+  "sha256": "a00f0a9415f62b1c44ce77210befb51fc583112afe3678a3e098206557b302fe",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k14-2-zh": {
+  "text": "扩展只建一次集合，O S；之后每次查询期望 O 1，所有项和端子合计 O D 加 B 加 T。",
+  "sha256": "ec7090af906360b161fbf66a9981ea8499a5484862d2e52a53bc600ecf3fd624",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k14-3-zh": {
+  "text": "画图、日志和动画，不算进算法的复杂度。",
+  "sha256": "6f12c0917d21eaa9665e86cc7c87b4d1fe6a6488efd97e40330da85d301faf4b",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k15-1-zh": {
+  "text": "核心只复制和排序一张已有的表；它不会发现错名，也不会补全漏项。",
+  "sha256": "0ef2f9dba6ff9c65c37609a50df559f175bad3e2a062cf475db3b436826e561a",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k15-2-zh": {
+  "text": "要相信这张表，就要验证名字、覆盖和类型，再逐个端子核对。去实验台亲手试一试。",
+  "sha256": "4a68dfdf5b72b5acbf98d44d38a86d4c36f44ed62f0e52df9fe348a4789e00d4",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w01-1-zh": {
+  "text": "这是实验台。左边是提取后的版图器件，中间是绑定表，右边是原理图。",
+  "sha256": "ee855287bdad9180bd68d6e81db854f9b228730348c1f9e2aa64349a9df06ff1",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w02-1-zh": {
+  "text": "上面选例子。我们从一张只绑了一半的草稿开始，结论是“不完整”。",
+  "sha256": "47d2a4347c844a0fc445eccf9964e6725f3169b9f1472be0ce1fba17f8b7b0a4",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w03-1-zh": {
+  "text": "每一行用下拉框选原理图里的目标，不用拖线，手机上也一样好用。",
+  "sha256": "78397ca06c2fb3ee4e6a893e9f529aa765fa14b37bcc4b6adc8fa47769742c04",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w04-1-zh": {
+  "text": "按“单步”：先复制和排序，再验证每一项，然后逐个端子核对，伪代码同步高亮。",
+  "sha256": "dec64afa71da4da6fef2d73855bad592726ffdf44f734bfcac4fe29c1e77503d",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w05-1-zh": {
+  "text": "换成错例：net y 绑到了 a。X0.D 和 X1.D 标成不一致，下面写明查表得 a、原理图要 y。",
+  "sha256": "ebd755319b5e9a89d6cc2c9ece1e5bb0b25741b4eb6ff86f21d7562c15b947a7",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w06-1-zh": {
+  "text": "把 net y 改回 y：说明栏列出变化，两个端子从不一致变成一致，覆盖也恢复完整。",
+  "sha256": "cae515dd1aedfc49c374de35c9b22396d8c228618d748b32a28f106961243acb",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w07-1-zh": {
+  "text": "存一个快照再修改，前后对比会分别列出覆盖、类型和引脚的变化。",
+  "sha256": "176e657252fbbd7b02c63bf59215bef675255b052bda358b1ba83963decd4d59",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w08-1-zh": {
+  "text": "“手机实验台”二维码会带上当前的表、选中的端子和步数，手机上独立计算。",
+  "sha256": "404cf2c82b8c3e9e84294e1bc90a7446b590191490a24c0adc6e2d1db97247d2",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w09-1-zh": {
+  "text": "最后是在线 Python：你的函数返回的表和端子记录会被独立检查、画出来，并和参考比较。",
+  "sha256": "654014033fcbe0c340ef5dca545cf7cafaed6c4b0e613354858e8e1c77c6a651",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ }
+}

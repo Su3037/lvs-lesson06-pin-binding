@@ -1,0 +1,142 @@
+WEBVTT
+
+s01-1
+00:00:00.400 --> 00:00:03.900
+A chip comes with two drawings.
+
+s01-2
+00:00:03.900 --> 00:00:08.922
+The schematic says what connects; the layout says where it is drawn.
+
+s02-1
+00:00:11.050 --> 00:00:15.550
+Do the two drawings describe the same circuit?
+
+s03-1
+00:00:17.710 --> 00:00:22.621
+The layout says X0 and net_a; the schematic says mn1 and a.
+
+s03-2
+00:00:22.621 --> 00:00:26.532
+Without matching names there is nothing to compare.
+
+s03-3
+00:00:26.532 --> 00:00:29.532
+First we need a table.
+
+s05-1
+00:00:40.900 --> 00:00:44.700
+The table points one way: layout → schematic.
+
+s05-2
+00:00:44.700 --> 00:00:48.200
+X0 → mn1, X1 → mp1.
+
+s06-1
+00:00:49.360 --> 00:00:52.860
+Four nets, and neither supply may be left out.
+
+s07-1
+00:00:53.600 --> 00:00:56.400
+X0's gate is on net_a,
+
+s07-2
+00:00:56.400 --> 00:00:59.000
+the table says a;
+
+s07-3
+00:00:59.000 --> 00:01:02.467
+mn1's gate in the schematic is a too.
+
+s08-1
+00:01:03.450 --> 00:01:05.450
+Six terminals,
+
+s08-2
+00:01:05.450 --> 00:01:07.450
+all agree.
+
+s09-1
+00:01:08.500 --> 00:01:11.744
+But a table cannot check itself.
+
+s09-2
+00:01:11.744 --> 00:01:14.544
+Write a for net_y,
+
+s09-3
+00:01:14.544 --> 00:01:17.544
+and it still has four rows.
+
+s10-1
+00:01:20.460 --> 00:01:22.860
+Check the terminals:
+
+s10-2
+00:01:22.860 --> 00:01:25.860
+both drains disagree.
+
+s10-3
+00:01:25.860 --> 00:01:29.360
+Four rows is not the same as correct.
+
+s11-1
+00:01:37.490 --> 00:01:39.690
+Leave out a supply,
+
+s11-2
+00:01:39.690 --> 00:01:42.290
+and the table is incomplete.
+
+s12-1
+00:01:42.800 --> 00:01:47.156
+Names are case-sensitive: net_A is not net_a.
+
+s12-2
+00:01:47.156 --> 00:01:51.289
+Direction matters: look up from layout to schematic.
+
+s12-3
+00:01:51.289 --> 00:01:55.289
+And G, D, S are compared label by label.
+
+s13-1
+00:01:59.570 --> 00:02:03.070
+A NAND2 gate: 12 terminals.
+
+s13-2
+00:02:03.070 --> 00:02:07.070
+Cross the two PMOS, and the gates disagree.
+
+s14-1
+00:02:14.460 --> 00:02:17.960
+Copy the table: infer nothing, check nothing;
+
+s14-2
+00:02:17.960 --> 00:02:21.160
+sort, only for a stable display;
+
+s14-3
+00:02:21.160 --> 00:02:25.071
+names exist, one-to-one, full coverage;
+
+s14-4
+00:02:25.071 --> 00:02:28.271
+types agree before pins are compared;
+
+s14-5
+00:02:28.271 --> 00:02:31.471
+G, D, S checked one by one;
+
+s14-6
+00:02:31.471 --> 00:02:34.971
+only all-clean is a pass.
+
+s15-1
+00:02:50.900 --> 00:02:54.400
+Go to the lab and bind it yourself.
+
+s15-2
+00:02:54.400 --> 00:03:00.200
+Music: We Never (Remix) · Hi Noise / Qiucheng
+
