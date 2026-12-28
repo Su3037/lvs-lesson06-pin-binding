@@ -108,7 +108,7 @@ try {
     await page.evaluate(() => window.zPlayer.load('concise', 'en'));
     const seg = await page.evaluate(() => { const c = window.zPlayer.current(); return c && c.state; });
     assert.ok(seg);
-    const t = await page.evaluate(async () => { const v = window.zPlayer.video; const cl = await (await fetch('data/films/concise.clock.en.json')).json(); const s = cl.segments.find(x => x.id === 'k10'); window.zPlayer.checkpoints?.disable?.(); v.currentTime = s.start + 1.5; await new Promise(r => setTimeout(r, 300)); return s.start + 1.5; });
+    const t = await page.evaluate(async () => { const v = window.zPlayer.video; const cl = await (await fetch('data/films/concise.clock.en.json')).json(); const s = cl.segments.find(x => x.id === 'k10'); window.zPlayer.checkpoints?.disable?.(); await new Promise(r => { v.addEventListener('seeked', r, {once: true}); v.currentTime = s.start + 1.5; setTimeout(r, 5000); }); await new Promise(r => setTimeout(r, 300)); return s.start + 1.5; });
     const [st, cue, t0] = await page.evaluate(() => { const c = window.zPlayer.current(); return [c.state.board?.info?.scene, c.state.cueId, window.zPlayer.video.currentTime]; });
     assert.ok(st, 'a board is on screen');
     await page.click('[data-a="try"]');
