@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const run = (cmd, args) => { console.log(`$ ${cmd} ${args.join(' ')}`); const r = spawnSync(cmd, args, {cwd: ROOT, stdio: 'inherit'}); if (r.status !== 0) process.exit(r.status ?? 1); };
 mkdirSync(`${ROOT}site/data`, {recursive: true});
-copyFileSync(`${ROOT}fixtures/compact-fixtures.json`, `${ROOT}site/data/fixtures.json`);
+copyFileSync(`${ROOT}fixtures/lvs-fixtures.json`, `${ROOT}site/data/fixtures.json`);
 copyFileSync(`${ROOT}content/slides.json`, `${ROOT}site/data/slides.json`);
 run('node', ['scripts/build-films.mjs', ...(process.argv.includes('--draft') ? ['--draft'] : [])]);
 run('python3', ['scripts/build-python-lab.py']);
