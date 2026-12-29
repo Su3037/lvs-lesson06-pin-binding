@@ -37,7 +37,7 @@ PASS = run and passed; FAIL = run and failed; NOT TESTED = not run, with the rea
 | Challenges graded from answers or lab state | `site/js/grade.js` | `tests/grade.test.mjs`; browser c7 repair in the lab | PASS |
 | Film checkpoints recomputed from the model | `site/js/tryit.js` | `tests/checkpoints.test.mjs`; browser (listed) | PASS |
 | "Try this frame" → lab with the same scene, banner names the cue; "Back to the film" returns to the same time | `player.js`, `lab.js`, `timeline.labHandoff` | browser | PASS |
-| QR guide at the top; phone sync (switch off by default, phone follows the film frame, phone buttons drive the video, editing stops following, encrypted MQTT path through a local broker) | `phone-sync.js`, `sync/`, `app.js` | `tests/sync.test.mjs`; browser (3 tests); see `sync-protocol.md` | PASS (public brokers and real phones NOT TESTED) |
+| QR guide at the top; phone sync (switch off by default, phone follows the film frame, phone buttons drive the video, editing stops following, encrypted MQTT path through a local broker) | `phone-sync.js`, `sync/`, `app.js` | `tests/sync.test.mjs`; browser (3 tests); see `sync-protocol.md` | PASS (public brokers: passed against the live site from the Pages workflow; real phones NOT TESTED) |
 | QR A / QR B, state links, phone lab, invalid links, phone layout | `qrcard.js`, `snapshot.js`, `app.js` | `tests/snapshot.test.mjs`; browser; see `mobile-verification.md` | PASS (real phones NOT TESTED) |
 | In-browser Python: starter TODO, wrong variant fails with a picture, reference 37 / 37, traceback, timeout, draft kept | `site/python-lab/*`, `app.js` pyViz | browser-python; pytest bundle = sources | PASS |
 | Slides zh + en (12 pages, PDF + PPTX with notes) | `tools/slides_src.py`, `scripts/build-slides.mjs`, `scripts/build_pptx.py` | check-media: 12 numbered PDF pages per language; stills reviewed by eye | PASS |
@@ -74,7 +74,6 @@ voice take in the mix, the VTT files, and compares decoded frames with a fresh `
 ## Not done / not claimed
 
 - Real-phone testing (iOS Safari, Android Chrome) and camera scanning; phone checks are emulated.
-- Phone sync through the real public MQTT brokers (unreachable from the build environment; tested through a local broker).
 - A human listening review of the narration; the automatic Whisper round trip was not run for this lesson.
 - Byte-identical MP4 output across machines.
 - Rebuilding the published story soundtrack from the repository alone: the music file is licensed and not committed.

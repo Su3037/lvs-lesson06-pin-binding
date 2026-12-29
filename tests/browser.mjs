@@ -166,7 +166,7 @@ try {
     await phone.close();
     await page.reload(); await ready(page);
   });
-  await check('sync over MQTT: two separate browsers meet through a broker, encrypted, and the phone follows', async () => {
+  if (bi < 0) await check('sync over MQTT: two separate browsers meet through a broker, encrypted, and the phone follows', async () => {
     const broker = await startBroker();
     const brokers = [broker.url];
     const mk = async vp => { const c = await browser.newContext({viewport: vp}); await c.addInitScript(b => { globalThis.DRC_SYNC_BROKERS = b; }, brokers); return c; };

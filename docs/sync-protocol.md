@@ -56,5 +56,8 @@ phone and the in-page lab always agree. Ids, terminals and steps use the same li
   the same scene, its next-chapter and play / pause buttons drive the video, editing stops following, switching off
   reaches the phone. A second test runs two separate browser contexts through a local MQTT broker, so the
   encrypted MQTT path is exercised end to end.
-- Not tested from the build environment: the real public brokers (outbound access to them is blocked there) and
-  real phones.
+- Against the deployed site (`node tests/browser.mjs --base https://su3037.github.io/lvs-lesson06-pin-binding/`, run by
+  the Pages workflow on a GitHub runner): two separate browsers meet through the real public brokers, the phone
+  follows a seek and its next-chapter button moves the video. (The local-broker test is skipped there, because an
+  https page cannot open the runner's plain ws:// test broker.)
+- Not tested: real phones.

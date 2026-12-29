@@ -19,7 +19,7 @@ What was checked for the phone experience, how, and what was not. All automated 
 | Sync: off by default; on, the sync QR decodes to the link; the phone follows the film frame; next chapter, play and pause on the phone drive the video; editing stops following; switching off reaches the phone | `tests/browser.mjs` (two pages, BroadcastChannel) | PASS |
 | Sync over MQTT between two separate browser contexts, encrypted, through a local broker | `tests/browser.mjs` + `tests/helpers/mini-broker.mjs` | PASS |
 | Sync message validation | `tests/sync.test.mjs` | PASS |
-| Sync through the real public brokers | outbound access blocked in the build environment | NOT TESTED |
+| Sync through the real public brokers, two separate browsers, against the live site | `tests/browser.mjs --base …` in the Pages workflow (GitHub runner) | PASS |
 | Real iPhone (Safari) and Android (Chrome) | not available in the build environment | NOT TESTED |
 | Camera scanning of a printed or on-screen code with a real phone | not available | NOT TESTED |
 | Web Share sheet on a real phone | the button falls back to copying when `navigator.share` is missing; the real sheet was not exercised | NOT TESTED |
