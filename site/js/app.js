@@ -11,7 +11,7 @@ import {createPlayer} from './player.js';
 import {CHECKPOINTS, createTryMount} from './tryit.js';
 import {CHALLENGES, grade} from './grade.js';
 import {encodeState, decodeState, courseUrl, labUrl} from './snapshot.js';
-import {createQrCard} from './qrcard.js';
+import {createQrCard, qrSvg} from './qrcard.js';
 import {labHandoff} from './timeline.js';
 import {makeRoom, syncUrl, roomFromHash, createSyncHost, checkMessage, SYNC_VERSION} from './phone-sync.js';
 import {connect as connectSync} from './sync/sync.js';
@@ -417,11 +417,13 @@ async function main() {
     return;
   }
 
+  const heroLabUrl = `${BASE}?view=lab&lang=${lang}`;
   app.innerHTML = `${top}
   <nav class="module-nav" aria-label="${zh ? '本课各部分' : 'Sections'}"><div class="wrap">${T.nav.map(([id, l, n]) => `<a href="#${id}"><span>${n}</span>${E(l)}</a>`).join('')}</div></nav>
   <main id="main">
   <header class="mod-hero"><div class="wrap"><div><p class="eyebrow">${E(T.eyebrow)}</p><h1>${E(T.title)}</h1><p class="sub">${T.heroSub}</p><p class="byline">${E(T.meta)}</p></div>
-    <aside class="factbox"><dl>${T.facts.map(([k, v]) => `<dt>${E(k)}</dt><dd>${E(v)}</dd>`).join('')}</dl></aside></div>
+    <aside class="hero-side"><a class="hero-qr" data-k="hero-qr" href="${E(heroLabUrl)}" target="_blank" rel="noopener"><span class="hero-qr-img">${qrSvg(heroLabUrl, {size: 132, label: T.heroQr.title})}</span><span class="hero-qr-body"><b>${T.heroQr.title.split(/(?<=[，,])\s*/).map(x => `<span>${E(x)}</span>`).join(' ')}</b><span>${E(T.heroQr.text)}</span><u>${E(T.heroQr.open)} ↗</u></span></a>
+    <div class="factbox"><dl>${T.facts.map(([k, v]) => `<dt>${E(k)}</dt><dd>${E(v)}</dd>`).join('')}</dl></div></aside></div>
     <div class="wrap qr-guide" id="phone-guide"><h2>${E(T.qrGuide.title)}</h2><p>${E(T.qrGuide.intro)}</p><ol>${T.qrGuide.steps.map(st => `<li data-k="guide-${st.k}"><b>${E(st.title)}</b><p>${E(st.text)}</p><a href="${st.where}">${E(T.qrGuide.go)} →</a></li>`).join('')}</ol><p class="qr-guide-tip">${E(T.qrGuide.tip)}</p></div></header>
   ${sec('goals', '01', T.outcomesTitle, '', `<div class="grid-2"><div><ol class="objectives">${T.outcomes.map(o => `<li>${o}</li>`).join('')}</ol></div>
     <div><h3>${T.problemTitle}</h3><div class="problem">${T.problem.map(([k, v]) => `<div><b>${E(k)}</b><p>${E(v)}</p></div>`).join('')}</div></div></div>`)}

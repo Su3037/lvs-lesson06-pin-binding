@@ -1,9 +1,10 @@
 # Mobile design
 
-The lesson is meant to be followed on a phone as well as a desktop. Four entry points, explained to readers at the top of the page ("Learn with your phone: three QR codes"):
+The lesson is meant to be followed on a phone as well as a desktop. Five entry points, explained to readers at the top of the page ("Learn with your phone: three QR codes"):
 
 | Entry | URL | What the reader sees |
 |---|---|---|
+| Phone lab bench, default example (header QR, top right of the page on a computer; hidden in the phone layout) | `?view=lab&lang=..` | only the lab with the default example, and a link to the full course |
 | Whole course on a phone (QR A, in the films section) | `?view=mobile&lang=..#films` | the full page in the phone layout, starting at the films |
 | Lab state on a phone (QR B, in the lab) | `?view=lab&lang=..#state=…` | only the lab, restored to the scanned state, with a link to the full course |
 | Phone bench that follows the film (sync QR, beside the player, after switching on "Sync to phone") | `?view=sync&lang=..#room=<id>.<key>` | the lab alone with a follow bar; see `sync-protocol.md` |

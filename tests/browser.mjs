@@ -79,6 +79,12 @@ try {
     const u = await decodeEl(await page.$('#qr-course .qr-img svg'));
     assert.match(u, /\?view=mobile&lang=en#films$/);
   });
+  await check('header QR (top right) decodes to the phone lab bench link and is hidden on phones', async () => {
+    const u = await decodeEl(await page.$('[data-k="hero-qr"] svg'));
+    assert.match(u, /\?view=lab&lang=en$/);
+    const p = await browser.newPage({viewport: {width: 390, height: 844}}); await p.goto(`${U}?lang=en`); await ready(p);
+    assert.equal(await p.isVisible('[data-k="hero-qr"]'), false); await p.close();
+  });
   await check('an invalid state link falls back to the default example with a reason', async () => {
     const p = await browser.newPage();
     await p.goto(`${U}?view=lab#state=eyJ2IjoyfQ`); await ready(p);

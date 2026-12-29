@@ -196,6 +196,7 @@ const zh = {
     tip: '扫不了码时，每张卡片都可以“复制链接”或“分享”。手机版式也可以用页面右上角的“版式”切换。',
     go: '去看',
   },
+  heroQr: {title: '扫码，在手机上打开实验台', text: '手机放在一旁，随手改表、看结果。想让手机跟着影片走，打开影片下方的“同步到手机”。', open: '在本机打开'},
   qr: {
     courseTitle: '在手机上看这门课', courseText: '扫码在手机上打开同一门课（手机版式，当前语言，直接到影片）。',
     labTitle: '把这个实验状态发到手机', labText: '二维码里装的是此刻的表和进度（不经过任何服务器）。扫码后在手机上继续操作。',
@@ -397,6 +398,7 @@ const en = {
     tip: 'If a code cannot be scanned, every card can also copy or share its link. The phone layout can also be chosen with "Layout" at the top right.',
     go: 'Go there',
   },
+  heroQr: {title: 'Scan to open the lab on your phone', text: 'Keep your phone beside you to edit the table and see the result. To make it follow the film, turn on “Sync to phone” under the player.', open: 'Open here'},
   qr: {
     courseTitle: 'Watch on your phone', courseText: 'Scan to open the same lesson on a phone (phone layout, this language, straight to the films).',
     labTitle: 'Send this lab state to your phone', labText: 'The code carries the table and progress as they are now (no server involved). Scan it and carry on on the phone.',

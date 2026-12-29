@@ -13,12 +13,12 @@ PASS = run and passed; FAIL = run and failed; NOT TESTED = not run, with the rea
 | `node --test tests/*.test.mjs` | PASS, **28 / 28** |
 | `python3 -m pytest -q tests/` | PASS, **10 / 10** |
 | `python3 exercises/python/check.py --module reference/binding_reference.py` | PASS, **37 / 37** cases; the untouched starter reports every case as TODO |
-| `node tests/browser.mjs` (local server under `/lvs-lesson06-pin-binding/`) | PASS, **19 / 19** |
+| `node tests/browser.mjs` (local server under `/lvs-lesson06-pin-binding/`) | PASS, **20 / 20** |
 | `node tests/browser-python.mjs` (real Pyodide in Chromium) | PASS, **6 / 6** |
 | `node scripts/check-media.mjs` | PASS, **151 / 151** |
 | `node scripts/check-frames.mjs` | PASS, **96 frames, 0 issues** (no overlapping text, no text under 16.5 px, nothing outside its board, no panel running into the caption) |
 | `BASELINE=<compaction checkout> node scripts/style-lock.mjs` + `tools/style_compare.py` | PASS: tokens identical to the baseline at 1440 / 1024 / 390 (`style-lock.md`) |
-| `node tests/browser.mjs --base https://su3037.github.io/lvs-lesson06-pin-binding/` | NOT TESTED: the site is not deployed yet (push access pending) |
+| `node tests/browser.mjs --base https://su3037.github.io/lvs-lesson06-pin-binding/` (Pages workflow, GitHub runner) | PASS after each deploy (the local-broker test is skipped there) |
 | `scripts/voice/asr_check.py` (Whisper round trip of the narration) | NOT TESTED in this lesson |
 
 ## Feature → file → test matrix

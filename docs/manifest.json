@@ -1,7 +1,7 @@
 {
  "lesson": "LVS Lesson 06 · pin and name binding (module02-03-pin-binding)",
- "generated": "2026-12-29T11:34:54.992Z",
- "commitOfTree": "6ea8f0c90736d21a77d81333d525e4e7d02220a3",
+ "generated": "2026-12-29T12:42:22.369Z",
+ "commitOfTree": "b61d990a2beebd39a41bbd49ed4828155cf75d16",
  "note": "commitOfTree is the HEAD when this manifest was generated; the manifest itself is committed afterwards.",
  "tests": {
   "node --test tests/*.test.mjs": {
@@ -13,8 +13,8 @@
    "fail": 0
   },
   "node tests/browser.mjs": {
-   "pass": 19,
-   "total": 19
+   "pass": 20,
+   "total": 20
   },
   "node tests/browser-python.mjs": {
    "pass": 6,

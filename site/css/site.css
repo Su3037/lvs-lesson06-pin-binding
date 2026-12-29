@@ -70,6 +70,14 @@ pre.code { font-family: var(--mono); font-size: 13.5px; line-height: 1.75; backg
 .mod-hero { padding: 64px 0 60px; border-bottom: 1px solid var(--line); }
 .mod-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 56px; align-items: end; }
 .mod-hero .sub { font: 400 clamp(21px, 2.2vw, 28px)/1.5 var(--serif); color: var(--ink); margin: 22px 0 0; }
+.hero-side { display: flex; flex-direction: column; gap: 26px; }
+.hero-qr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); text-decoration: none; }
+.hero-qr:hover { border-color: var(--accent, #1d6b5a); }
+.hero-qr-img svg { display: block; width: 132px; height: 132px; }
+.hero-qr-body { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.6; color: var(--muted, #555); }
+.hero-qr-body b span { display: inline-block; }
+.hero-qr-body b { font-size: 15px; color: var(--ink); font-weight: 600; }
+.hero-qr-body u { text-decoration: none; font-size: 12.5px; color: var(--accent, #1d6b5a); }
 .factbox { border-left: 1px solid var(--line); padding: 4px 0 4px 28px; font-size: 13.5px; }
 .factbox dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 0; }
 .factbox dt { font: 400 11px/1.9 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
@@ -559,3 +567,6 @@ code.diff { color: #a2483f; }
 .follow-msg { margin: 0; font-size: 14px; color: var(--c-gold); } .follow-msg.bad { color: var(--c-red); }
 :root[data-layout="phone"] .qr-row.two { grid-template-columns: minmax(0, 1fr); }
 #app .qr-guide h2 { margin-bottom: 6px; } #app .qr-guide > p { margin-top: 0; margin-bottom: 14px; } #app .qr-guide li b + p { margin-top: 2px; }
+/* On a phone the page is already on the phone: the hero code is not needed there. */
+:root[data-layout="phone"] .hero-qr { display: none; }
+@media (max-width: 760px) { .hero-qr { display: none; } }
