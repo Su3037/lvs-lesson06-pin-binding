@@ -2,7 +2,15 @@
 // and the frame-to-lab handoff all come from the clock of the version on screen: MP4 frame i was rendered at
 // t = i / fps, so the state of the frame on screen is stateAt(frameAt(currentTime) / fps). That state, not a
 // chapter preset, is what goes to the lab.
-import {stateAt, labHandoff, frameAt, frameTime, validateClock} from './timeline.js';
+import {stateAt, labHandoff, frameAt, frameTime, validateClock, cueIndexAt} from './timeline.js';
+// A part can start between two frames, and frameAt() floors, so seeking to the exact start could show the last frame
+// of the part before. Chapter seeks go to the first whole frame at or after the start instead.
+// The check is the same cueIndexAt() the renderer used, so the frame is one the film really shows in that part.
+export function partStart(clock, i, fps) {
+  let f = Math.ceil(clock.segments[i].start * fps - 1e-6);
+  while (cueIndexAt(frameTime(f, fps), clock) < i && f < clock.duration * fps) f++;
+  return frameTime(f, fps);
+}
 import {Scene} from './scene.js';
 import {escapeText as E} from './board.js';
 import {createCheckpoints} from './checkpoints.js';
@@ -67,8 +75,8 @@ export function createPlayer(root, {fixtures, films, text, lang, lab, checkpoint
     // The picture carries Chinese captions (zh version) or English captions (en version); the bar below can add the other language.
     $('capsel').value = vlang === 'zh' && lang === 'en' ? 'en' : 'off';
     root.querySelector('[data-a="try"]').hidden = filmId === 'lab';
-    $('chapters').innerHTML = `<h3>${text.chapters}</h3><ol>${clock.segments.map((s, i) => `<li><button type="button" data-seek="${s.start}" data-cue="${s.id}">${ts(s.start)} · ${E(script.chapters[s.chapter][lang])} · ${E(script.cues[i].title[lang])}</button></li>`).join('')}</ol>`;
-    $('transcript').querySelector('div').innerHTML = script.cues.map((c, i) => `<h4><button type="button" class="link" data-seek="${clock.segments[i].start}">${ts(clock.segments[i].start)}</button> ${E(c.title[lang])}</h4><p>${c.lines.filter(l => l[lang]).map(l => E(l[lang])).join('<br>')}</p>`).join('');
+    $('chapters').innerHTML = `<h3>${text.chapters}</h3><ol>${clock.segments.map((s, i) => `<li><button type="button" data-seek="${partStart(clock, i, FPS)}" data-cue="${s.id}">${ts(s.start)} · ${E(script.chapters[s.chapter][lang])} · ${E(script.cues[i].title[lang])}</button></li>`).join('')}</ol>`;
+    $('transcript').querySelector('div').innerHTML = script.cues.map((c, i) => `<h4><button type="button" class="link" data-seek="${partStart(clock, i, FPS)}">${ts(clock.segments[i].start)}</button> ${E(c.title[lang])}</h4><p>${c.lines.filter(l => l[lang]).map(l => E(l[lang])).join('<br>')}</p>`).join('');
     update();
   }
   const current = () => {
@@ -79,7 +87,7 @@ export function createPlayer(root, {fixtures, films, text, lang, lab, checkpoint
   };
   const listeners = new Set();
   const onUpdate = f => { listeners.add(f); return () => listeners.delete(f); };
-  const chaptersOf = () => cur ? cur.clock.segments.map((s, i) => ({cue: s.id, t: +s.start.toFixed(2), title: cur.script.cues[i].title[lang]})) : [];
+  const chaptersOf = () => cur ? cur.clock.segments.map((s, i) => ({cue: s.id, t: partStart(cur.clock, i, FPS), title: cur.script.cues[i].title[lang]})) : [];
   function update() {
     const c = current();
     if (!c) return;

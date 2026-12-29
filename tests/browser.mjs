@@ -159,6 +159,13 @@ try {
     const t0 = await page.evaluate(() => window.zPlayer.video.currentTime);
     await phone.click('[data-c="next"]');
     await page.waitForFunction(t => window.zPlayer.video.currentTime > t + 0.5, t0, {timeout: 10000});
+    await page.waitForFunction(() => !window.zPlayer.video.seeking);
+    // Next lands inside the next part (the frame on screen belongs to it), not on the last frame of the one before.
+    const landed = await page.evaluate(t0 => { const cs = window.zPlayer.chaptersOf(), want = cs.find(c => c.t > t0 + 0.05); return {want: want.cue, got: window.zPlayer.current().state.cueId}; }, t0);
+    assert.equal(landed.got, landed.want);
+    // Every part start in every film is a whole frame inside that part.
+    const bad = await page.evaluate(async () => { const out = []; for (const film of ['story', 'concise', 'lab', 'advanced']) { await window.zPlayer.load(film, 'en'); const v = window.zPlayer.video; while (v.readyState < 2 || v.seeking) await new Promise(r => setTimeout(r, 50)); for (const c of window.zPlayer.chaptersOf()) { while (Math.abs(v.currentTime - (c.t + 0.001)) > 1e-4) { await new Promise(r => { v.addEventListener('seeked', r, {once: true}); v.currentTime = c.t + 0.001; }); } if (window.zPlayer.current().state.cueId !== c.cue) out.push(`${film}:${c.cue}`); } } await window.zPlayer.load('concise', 'en'); return out; });
+    if (bad.length) throw new Error(`frames outside their part: ${bad.join(" ")}`);
     await phone.click('[data-c="toggle"]');
     await page.waitForFunction(() => !window.zPlayer.video.paused, null, {timeout: 10000});
     await phone.click('[data-c="toggle"]');
