@@ -1,12 +1,12 @@
 # Mechanism continuity
 
 Baseline: **Su3037/layout-compaction-lesson07-2d** (the author's previous lesson). This project started from a copy
-of that tree. `site/js/checkpoints.js`, `site/js/player.js`, `site/python-lab/python-lab.js`,
-`site/python-lab/python-worker.js`, `site/css/film.css` and `site/css/fonts.css` are unchanged; the shared CSS core
+of that tree. `site/js/checkpoints.js`, `site/python-lab/python-lab.js`,
+`site/python-lab/python-worker.js`, `site/css/film.css` and `site/css/fonts.css` are unchanged (`site/js/player.js` is unchanged except for an `onUpdate` hook and a chapter list used by the phone sync); the shared CSS core
 is the same, with additions for this lesson at the end of `site/css/site.css`. Topic code was rewritten:
 `domain.js`, `board.js`, `timeline.js`, `scene.js`, `pseudo.js`, `lab.js`, `tryit.js`, `grade.js`, `content.js`,
 `app.js`, `slides.js`, the Python exercise and all film and slide sources. New: `snapshot.js`, `qrcard.js`, the view
-switch and phone lab.
+switch, phone lab, the QR guide and the phone sync (`phone-sync.js`, `sync/`).
 
 | Mechanism | Where | Adaptation here | Check |
 |---|---|---|---|

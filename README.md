@@ -32,7 +32,7 @@ overall pass / incomplete / fail. With hash lookups the extension is expected O(
 | Lesson page, Chinese first with a full English edition, ten numbered sections: goals, films, lesson, slides, lab, challenges, quiz, Python, mistakes, sources | `site/index.html`, text in `site/js/content.js` |
 | Four code-drawn films in zh and en: story (cut to music), concise (narrated), advanced (reading film), lab walkthrough (narrated, recorded from the real page); captions, chapters, transcripts; 10 in-film checkpoints with a Try it panel; "Try this frame in the lab" and "Back to the film" | `site/media/`, `site/js/player.js`, `site/js/tryit.js` |
 | Lab: 16 examples, edit every row, tap a terminal, stepper with highlighted pseudocode, terminal table, issue list, four verdicts, why-it-changed note, undo / redo / snapshot / export, phone tabs | `site/js/lab.js` |
-| Phone: Auto / Phone / Desktop view switch; QR A opens the phone course; QR B opens the current lab state on a phone (versioned, size-limited, validated link) | `site/js/qrcard.js`, `site/js/snapshot.js`, `docs/qr-state-schema.md` |
+| Phone: a guide at the top; Auto / Phone / Desktop view switch; QR A opens the phone course; QR B opens the current lab state on a phone (versioned, size-limited, validated link); a sync QR beside the player turns the phone into a lab bench that follows the film and controls it (switch, off by default; end-to-end encrypted) | `site/js/qrcard.js`, `site/js/snapshot.js`, `site/js/phone-sync.js`, `site/js/sync/`, `docs/qr-state-schema.md`, `docs/sync-protocol.md` |
 | 8 graded challenges and an 8-question quiz | `site/js/grade.js` |
 | Slides: 12 pages, PDF + editable PPTX with notes, zh and en | `site/slides/` |
 | Online Python (self-hosted Pyodide): `pin_binding`, `validate_binding`, `compare_pins`; 37 cases; the terminals your code returns are drawn and compared | `exercises/python/`, `site/python-lab/` |
@@ -59,7 +59,7 @@ panels and slide figures call the same `BindBoard`; films hand the exact frame s
 ## Documentation
 
 `docs/model-spec.md` · `docs/algorithm.md` · `docs/source-audit.md` · `docs/outline.md` · `docs/style-lock.md` ·
-`docs/mobile-design.md` · `docs/qr-state-schema.md` · `docs/mobile-verification.md` · `docs/mechanism-continuity.md` ·
+`docs/mobile-design.md` · `docs/qr-state-schema.md` · `docs/sync-protocol.md` · `docs/mobile-verification.md` · `docs/mechanism-continuity.md` ·
 `docs/design-credits.md` · `docs/REPRODUCIBILITY.md` · `docs/verification.md` · `docs/handoff-state.md` ·
 `docs/presentation-zh.md` · `docs/share-note.md` · `docs/voice-casting.md`
 

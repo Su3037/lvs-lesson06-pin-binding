@@ -532,3 +532,30 @@ code.diff { color: #a2483f; }
 .try-row select { min-height: 36px; width: 100%; }
 .wide-fig { margin: 12px 0; } .wide-fig svg { width: 100%; height: auto; max-width: 820px; display: block; }
 .lesson-part .fig svg, .def .fig svg { width: 100%; height: auto; display: block; }
+/* phone / QR guide at the top of the lesson */
+.qr-guide { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.qr-guide h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 6px; font-weight: 500; }
+.qr-guide > p { max-width: 860px; margin: 0 0 14px; }
+.qr-guide ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.qr-guide li { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: #fffdf8; display: flex; flex-direction: column; gap: 6px; }
+.qr-guide li p { margin: 0; font-size: 15px; line-height: 1.6; flex: 1; }
+.qr-guide li a { font-size: 14px; }
+.qr-guide-tip { font-size: 14px; color: var(--muted); margin-top: 12px !important; }
+:root[data-layout="phone"] .qr-guide ol { grid-template-columns: minmax(0, 1fr); }
+/* phone sync: host card beside the player, follow bar on the phone */
+.qr-row.two { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.sync-host { border: 1px solid var(--c-line); border-radius: 8px; padding: 14px 16px; background: #0b1f25; color: var(--c-ink); }
+.sync-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sync-head h3 { font-size: 19px; margin: 0; }
+.sync-text { font-size: 14px; color: var(--c-muted); margin: 8px 0; line-height: 1.55; }
+.sync-status { font-size: 14px; margin: 6px 0 10px; color: var(--c-gold); }
+.sync-status.ok { color: var(--c-teal); } .sync-status.bad { color: var(--c-red); }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
+.switch input { width: 20px; height: 20px; accent-color: #87c6b1; }
+.follow-bar { border: 1px solid var(--c-line); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; background: #0b1f25; color: var(--c-ink); display: grid; gap: 8px; }
+.follow-status { margin: 0; font-size: 14px; color: var(--c-teal); }
+.follow-now { display: grid; gap: 4px; } .follow-now b { font-weight: 600; font-size: 16px; } .follow-now span { font-size: 15px; color: var(--c-muted); min-height: 1.4em; }
+.follow-ctl { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; } .follow-ctl .btn { min-height: 44px; }
+.follow-msg { margin: 0; font-size: 14px; color: var(--c-gold); } .follow-msg.bad { color: var(--c-red); }
+:root[data-layout="phone"] .qr-row.two { grid-template-columns: minmax(0, 1fr); }
+#app .qr-guide h2 { margin-bottom: 6px; } #app .qr-guide > p { margin-top: 0; margin-bottom: 14px; } #app .qr-guide li b + p { margin-top: 2px; }

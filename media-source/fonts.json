@@ -1,17 +1,17 @@
 {
- "glyphText": 768,
+ "glyphText": 778,
  "fonts": {
   "NotoSansSC-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-sc-0.4.4/package/400Regular/NotoSansSC_400Regular.ttf",
    "sourceSha256": "d45f67f0a7c0ca3f256950777ce6a61cc7ce5f9696d02900cbbaac25f8aa7d16",
-   "sha256": "21ae873c3eb58eee20f59fc74329ce955f7c02e557eafe2667147f3a53f6671e",
-   "bytes": 115408
+   "sha256": "b4dda9fe8a3357c7308c39d7e721154a703d60ffd6e14699d9e258ae49763677",
+   "bytes": 116244
   },
   "NotoSansSC-Bold.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-sc-0.4.4/package/700Bold/NotoSansSC_700Bold.ttf",
    "sourceSha256": "9a38ae0ab28cd5a256f9ea8e00dedc688aac17f7915fcb000572990afa956b96",
-   "sha256": "d79aa8bd79c7835d583b33cc679b1109201711370fb354f16ad54b42143c9190",
-   "bytes": 117852
+   "sha256": "45d3128f5da80e12b541102a8f30f32ded8a4af9cd850ee6976d48af995584a1",
+   "bytes": 118740
   },
   "JetBrainsMono-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-jetbrains-mono-0.4.1/package/400Regular/JetBrainsMono_400Regular.ttf",
@@ -28,14 +28,14 @@
   "NotoSerifSC-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-serif-sc-0.4.4/package/400Regular/NotoSerifSC_400Regular.ttf",
    "sourceSha256": "c358a69de3df5f423a8946a7b03e3126fb6ba116f1130a463455b4e39e1f0742",
-   "sha256": "47d76f4cff7f2e2ca362a17b24cf6e7a91982fa0c535371b24a01671f30b1770",
-   "bytes": 151172
+   "sha256": "0ec6fa1383387919fbcde8cb6d4bc968e1fe62d0752c2c109c0687320fdf133c",
+   "bytes": 152172
   },
   "NotoSerifSC-SemiBold.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-serif-sc-0.4.4/package/600SemiBold/NotoSerifSC_600SemiBold.ttf",
    "sourceSha256": "5d19e0f438d4a30371f584d34a87c9232dba0a85237db63fe5337fe743487def",
-   "sha256": "09045b8690b1dd52233a0cc3137574ef06677126da054546214abe6f1e49c167",
-   "bytes": 153560
+   "sha256": "5c00fc11cac7f678bb969ae9247f7194eb862e57e948873fb9b423842f0e6a26",
+   "bytes": 154440
   },
   "Newsreader-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-newsreader-0.4.1/package/400Regular/Newsreader_400Regular.ttf",

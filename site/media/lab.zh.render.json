@@ -130,10 +130,10 @@
   "site/fonts/NotoSans-Italic.woff2": "96376f91cd1875cc4722ecfdfcbd06127e128cfe50d49840cee79a7ba932c399",
   "site/fonts/NotoSans-Regular.woff2": "83c706bdf9a1c16c1af27eeada9776e7ff7215560f1dd36f5842c1b4359ad983",
   "site/fonts/NotoSans-SemiBold.woff2": "cba9a79f5952d0805e8d8b7a0143197ab33f23979e5e0156c0c2826142914f99",
-  "site/fonts/NotoSansSC-Bold.woff2": "d79aa8bd79c7835d583b33cc679b1109201711370fb354f16ad54b42143c9190",
-  "site/fonts/NotoSansSC-Regular.woff2": "21ae873c3eb58eee20f59fc74329ce955f7c02e557eafe2667147f3a53f6671e",
-  "site/fonts/NotoSerifSC-Regular.woff2": "47d76f4cff7f2e2ca362a17b24cf6e7a91982fa0c535371b24a01671f30b1770",
-  "site/fonts/NotoSerifSC-SemiBold.woff2": "09045b8690b1dd52233a0cc3137574ef06677126da054546214abe6f1e49c167",
+  "site/fonts/NotoSansSC-Bold.woff2": "45d3128f5da80e12b541102a8f30f32ded8a4af9cd850ee6976d48af995584a1",
+  "site/fonts/NotoSansSC-Regular.woff2": "b4dda9fe8a3357c7308c39d7e721154a703d60ffd6e14699d9e258ae49763677",
+  "site/fonts/NotoSerifSC-Regular.woff2": "0ec6fa1383387919fbcde8cb6d4bc968e1fe62d0752c2c109c0687320fdf133c",
+  "site/fonts/NotoSerifSC-SemiBold.woff2": "5c00fc11cac7f678bb969ae9247f7194eb862e57e948873fb9b423842f0e6a26",
   "site/js/board.js": "09d636f7c3a9d6739159446949693ed8c6830fb926d5cf63a0652c1d7181eea5",
   "site/js/domain.js": "61884aa71436b7bff38c800ce22a6879317fe738b517142369c3d59d96f25ab0",
   "site/js/scene.js": "729e945cf8d42d7925b069ef8621ef8f8fd796a58bee26cb3c402be46ff67497",
@@ -149,6 +149,6 @@
  },
  "mp4Sha256": "1516bdffed3d6e0f37ce3ddb7ec220053f5b9b4d172ff51f4ad8601e3459a295",
  "bytes": 9778637,
- "wallSeconds": 101,
+ "wallSeconds": 94,
  "pageErrors": []
 }

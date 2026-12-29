@@ -9,6 +9,7 @@ import {mkdirSync, writeFileSync} from 'node:fs';
 import {PNG} from 'pngjs';
 import jsQR from 'jsqr';
 import {startServer} from '../scripts/serve.mjs';
+import {startBroker} from './helpers/mini-broker.mjs';
 const require = createRequire(import.meta.url);
 const {chromium} = require('playwright');
 
@@ -22,6 +23,7 @@ const ready = p => p.waitForFunction(() => window.appReady || window.appError, n
 const decodeEl = async el => { const png = PNG.sync.read(await el.screenshot()); return jsQR(new Uint8ClampedArray(png.data), png.width, png.height)?.data ?? null; };
 try {
   const ctx = await browser.newContext({viewport: {width: 1400, height: 900}});
+  await ctx.addInitScript(() => { globalThis.DRC_SYNC_TRANSPORT = 'broadcast'; }); // same-browser channel for the two-page sync test
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -67,6 +69,7 @@ try {
     assert.ok(await phone.isVisible('#lab [data-k="terms"]'));
     assert.ok(!(await phone.isVisible('#lab [data-k="edit"]')));
     await phone.close();
+    await page.reload(); await ready(page);
   });
   await check('QR B goes stale after an edit and says so', async () => {
     await page.selectOption('#lab select[data-part="nets"][data-key="net_a"]', 'y');
@@ -129,11 +132,81 @@ try {
     assert.match(await page.textContent('#slides .slide-page'), /Page 1 of 12/);
     assert.ok((await page.textContent('#slides .slide-notes-text')).length > 20);
   });
+  await check('guide: the phone / QR guide sits at the top and names the three codes', async () => {
+    assert.equal(await page.$$eval('#phone-guide li', l => l.length), 3);
+    assert.ok(await page.$('#phone-guide [data-k="guide-sync"]'));
+  });
+  await check('sync: off by default; on, a phone page follows the film frame and its buttons drive the video', async () => {
+    assert.match(await page.textContent('[data-k="sync-status"]'), /off/i);
+    await page.check('[data-k="sync-on"]');
+    const url = await page.evaluate(() => window.zSyncHost.url());
+    assert.match(url, /\?view=sync&lang=(zh|en)#room=[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{22}$/);
+    assert.equal(await decodeEl(await page.$('[data-k="sync-qr"] .qr-img svg')), url);
+    const phone = await ctx.newPage();
+    await phone.setViewportSize({width: 390, height: 844});
+    await phone.goto(`${U}?view=sync&lang=en#room=${url.split('#room=')[1]}`); await ready(phone);
+    await page.waitForFunction(() => /connected/i.test(document.querySelector('[data-k="sync-status"]').textContent), null, {timeout: 10000});
+    await page.evaluate(async () => { await window.zPlayer.load('concise', 'en'); const v = window.zPlayer.video; if (v.readyState < 1) await new Promise(r => v.addEventListener('loadedmetadata', r, {once: true})); await new Promise(r => { v.addEventListener('seeked', r, {once: true}); v.currentTime = 60; }); });
+    await phone.waitForFunction(() => /1:00/.test(document.querySelector('.follow-now b').textContent), null, {timeout: 10000});
+    const want = await page.evaluate(() => window.zPlayer.current().state.board.info.scene);
+    assert.equal((await phone.evaluate(() => window.zLab.snapshot())).scene, want);
+    const t0 = await page.evaluate(() => window.zPlayer.video.currentTime);
+    await phone.click('[data-c="next"]');
+    await page.waitForFunction(t => window.zPlayer.video.currentTime > t + 0.5, t0, {timeout: 10000});
+    await phone.click('[data-c="toggle"]');
+    await page.waitForFunction(() => !window.zPlayer.video.paused, null, {timeout: 10000});
+    await phone.click('[data-c="toggle"]');
+    await page.waitForFunction(() => window.zPlayer.video.paused, null, {timeout: 10000});
+    // editing on the phone stops following until the learner turns it back on
+    await phone.click('.lab-tabs [data-pane="table"]').catch(() => {});
+    await phone.selectOption('#lab select[data-part="nets"][data-key="net_y"]', 'a');
+    assert.equal(await phone.isChecked('[data-k="ffollow"]'), false);
+    await page.uncheck('[data-k="sync-on"]');
+    await phone.waitForFunction(() => /switched off/i.test(document.querySelector('[data-k="fs"]').textContent), null, {timeout: 10000});
+    await phone.close();
+    await page.reload(); await ready(page);
+  });
+  await check('sync over MQTT: two separate browsers meet through a broker, encrypted, and the phone follows', async () => {
+    const broker = await startBroker();
+    const brokers = [broker.url];
+    const mk = async vp => { const c = await browser.newContext({viewport: vp}); await c.addInitScript(b => { globalThis.DRC_SYNC_BROKERS = b; }, brokers); return c; };
+    const hc = await mk({width: 1400, height: 900}), pc = await mk({width: 390, height: 844});
+    try {
+      const h = await hc.newPage(); await h.goto(`${U}?lang=en`); await ready(h);
+      await h.check('[data-k="sync-on"]');
+      const url = await h.evaluate(() => window.zSyncHost.url());
+      const p = await pc.newPage(); await p.goto(`${U}?view=sync&lang=en#room=${url.split('#room=')[1]}`); await ready(p);
+      await h.waitForFunction(() => /connected/i.test(document.querySelector('[data-k="sync-status"]').textContent), null, {timeout: 15000});
+      await h.evaluate(async () => { await window.zPlayer.load('advanced', 'en'); const v = window.zPlayer.video; if (v.readyState < 1) await new Promise(r => v.addEventListener('loadedmetadata', r, {once: true})); await new Promise(r => { v.addEventListener('seeked', r, {once: true}); v.currentTime = 30; }); });
+      await p.waitForFunction(() => /Advanced/.test(document.querySelector('.follow-now b').textContent), null, {timeout: 15000});
+      assert.equal((await p.evaluate(() => window.zLab.snapshot())).scene, await h.evaluate(() => window.zPlayer.current().state.board.info.scene));
+      assert.ok(broker.stats().published > 0, 'messages went through the broker');
+    } finally { await hc.close(); await pc.close(); await broker.close(); }
+  });
+  if (bi > 0) await check('sync through the real public MQTT brokers against the live site (two separate browsers)', async () => {
+    const hc = await browser.newContext({viewport: {width: 1400, height: 900}}), pc = await browser.newContext({viewport: {width: 390, height: 844}});
+    try {
+      const h = await hc.newPage(); await h.goto(`${U}?lang=en`); await ready(h);
+      await h.check('[data-k="sync-on"]');
+      const url = await h.evaluate(() => window.zSyncHost.url());
+      const p = await pc.newPage(); await p.goto(url); await ready(p);
+      await h.waitForFunction(() => /connected/i.test(document.querySelector('[data-k="sync-status"]').textContent), null, {timeout: 30000});
+      await h.evaluate(async () => { await window.zPlayer.load('advanced', 'en'); const v = window.zPlayer.video; if (v.readyState < 1) await new Promise(r => v.addEventListener('loadedmetadata', r, {once: true})); await new Promise(r => { v.addEventListener('seeked', r, {once: true}); v.currentTime = 30; }); });
+      await p.waitForFunction(() => /Advanced/.test(document.querySelector('.follow-now b').textContent), null, {timeout: 30000});
+      const t0 = await h.evaluate(() => window.zPlayer.video.currentTime);
+      await p.click('[data-c="next"]');
+      await h.waitForFunction(t => window.zPlayer.video.currentTime > t + 0.5, t0, {timeout: 30000});
+    } finally { await hc.close(); await pc.close(); }
+  });
   await check('language switch keeps the reader in the same section', async () => {
-    await page.evaluate(() => document.getElementById('challenges').scrollIntoView());
-    await page.click('.lang-switch a');
+    await page.evaluate(async () => { let h = 0; for (let i = 0; i < 40 && document.documentElement.scrollHeight !== h; i++) { h = document.documentElement.scrollHeight; await new Promise(r => setTimeout(r, 400)); } });
+    await page.evaluate(() => document.getElementById('challenges').scrollIntoView({behavior: 'instant'}));
+    await page.waitForTimeout(300);
+    const near = await page.evaluate(() => [...document.querySelectorAll('section.section')].find(s => s.getBoundingClientRect().bottom > 260)?.id);
+    assert.equal(near, 'challenges', `scrolled to ${near} top=${await page.evaluate(() => [document.getElementById("lab").getBoundingClientRect().bottom, document.getElementById("challenges").getBoundingClientRect().top, document.documentElement.scrollHeight, innerHeight])}`);
+    await Promise.all([page.waitForURL(/lang=zh/), page.evaluate(() => document.querySelector('.lang-switch a').click())]);
     await ready(page);
-    assert.match(page.url(), /lang=zh.*#challenges/);
+    assert.match(page.url().replace(/\n/g, ' '), /lang=zh.*#challenges/, page.url());
   });
   await check('no page errors during the run', async () => assert.deepEqual(errors, []));
   await ctx.close();

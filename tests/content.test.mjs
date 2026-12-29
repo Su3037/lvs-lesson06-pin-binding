@@ -38,7 +38,7 @@ test('numbers stated in the prose match the model', () => {
   assert.equal(Object.keys(FX).length, 16);
 });
 test('wording: no classroom framing, no inflated claims', () => {
-  const files = [...readdirSync(new URL('site/js/', ROOT)).map(f => `site/js/${f}`), ...readdirSync(new URL('content/films/', ROOT)).map(f => `content/films/${f}`), 'content/slides.json', 'README.md', ...readdirSync(new URL('docs/', ROOT)).filter(f => f.endsWith('.md')).map(f => `docs/${f}`)];
+  const files = [...readdirSync(new URL('site/js/', ROOT)).filter(f => f.endsWith('.js')).map(f => `site/js/${f}`), ...readdirSync(new URL('site/js/sync/', ROOT)).map(f => `site/js/sync/${f}`), ...readdirSync(new URL('content/films/', ROOT)).map(f => `content/films/${f}`), 'content/slides.json', 'README.md', ...readdirSync(new URL('docs/', ROOT)).filter(f => f.endsWith('.md')).map(f => `docs/${f}`)];
   for (const f of files) {
     const s = readFileSync(new URL(f, ROOT), 'utf8');
     assert.ok(!/teacher|homework|assignment|classmate|老师|作业|同学|交作业/i.test(s), `${f} uses classroom framing`);

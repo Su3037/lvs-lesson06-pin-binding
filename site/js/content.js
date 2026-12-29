@@ -178,6 +178,24 @@ const zh = {
   ],
   footer: 'LVS Lesson 06 · 引脚与名字绑定 · Su3037', switchTo: 'English',
   view: {label: '显示方式', auto: '自动', mobile: '手机', desktop: '电脑'},
+  sync: {
+    title: '同步实验台：手机跟着影片走', text: '打开下面的开关，用手机扫码。手机会显示影片此刻那一帧的表、端子和结论，也可以在手机上暂停、跳章节。',
+    toggle: '同步到手机', off: '同步已关闭。打开开关后会生成一个新的二维码。', waiting: '等待手机扫码连接…', connected: '手机已连接，正在同步。', closed: '连接已断开。', error: '无法建立连接：', channel: k => `通道：${k}`,
+    phoneTitle: '同步实验台', follow: '跟随影片', following: '正在跟随电脑上的影片。', paused: '你在自己改表，影片画面不再覆盖它。点“跟随影片”回到影片的这一帧。',
+    play: '播放', pause: '暂停', prev: '上一章', next: '下一章', noLab: '这一帧没有实验台画面（标题或几何图）。', hostGone: '电脑端已关闭同步。', noRoom: '链接里没有有效的同步房间号。请在电脑上重新打开“同步到手机”并扫码。',
+    banner: (cue, title, t) => `影片画面 · ${cue} ${title} · ${t}`, films: {story: '科普', concise: '精讲', advanced: '进阶', lab: '实验演示'},
+  },
+  qrGuide: {
+    title: '用手机一起学：三个二维码',
+    intro: '这门课可以只用电脑看，也可以把手机放在旁边，当作随手可改的实验台。二维码都在本机生成；下面三种用法各自独立，选你需要的。',
+    steps: [
+      {k: 'course', where: '#films', title: '① 在手机上看课', text: '“影片”一节下方的二维码。扫码后手机打开同一门课的手机版式，直接到影片。'},
+      {k: 'sync', where: '#films', title: '② 让手机跟着影片走', text: '播放器下方的“同步实验台”卡片。打开“同步到手机”开关，再用手机扫码，手机就变成实验台：电脑上的影片放到哪一帧，手机就显示那一帧的表、端子和结论。手机上可以播放、暂停、跳章节；直接在手机上改表时会自动停止跟随，点“跟随影片”即可回到影片。不用时关掉开关即可。'},
+      {k: 'lab', where: '#lab', title: '③ 把实验台的当前状态带走', text: '“实验台”一节里的二维码。它装着此刻的表、单步进度和选中的端子；扫码后手机上得到同样的状态，不需要电脑也能继续做。改动之后点“更新二维码”。'},
+    ],
+    tip: '扫不了码时，每张卡片都可以“复制链接”或“分享”。手机版式也可以用页面右上角的“版式”切换。',
+    go: '去看',
+  },
   qr: {
     courseTitle: '在手机上看这门课', courseText: '扫码在手机上打开同一门课（手机版式，当前语言，直接到影片）。',
     labTitle: '把这个实验状态发到手机', labText: '二维码里装的是此刻的表和进度（不经过任何服务器）。扫码后在手机上继续操作。',
@@ -361,6 +379,24 @@ const en = {
   ],
   footer: 'LVS Lesson 06 · Pin and name binding · Su3037', switchTo: '中文',
   view: {label: 'Layout', auto: 'Auto', mobile: 'Phone', desktop: 'Desktop'},
+  sync: {
+    title: 'Sync the lab: a phone that follows the film', text: 'Switch this on and scan the code with your phone. The phone shows the table, terminals and verdicts of the frame on screen, and can pause the film or jump between chapters.',
+    toggle: 'Sync to phone', off: 'Sync is off. Switching it on makes a new code.', waiting: 'Waiting for a phone to scan the code…', connected: 'Phone connected: syncing.', closed: 'The connection was closed.', error: 'Could not connect: ', channel: k => `channel: ${k}`,
+    phoneTitle: 'Synced lab', follow: 'Follow the film', following: 'Following the film on the computer.', paused: 'You are editing the table, so the film no longer overwrites it. Tap "Follow the film" to return to the film\'s frame.',
+    play: 'Play', pause: 'Pause', prev: 'Previous chapter', next: 'Next chapter', noLab: 'This frame has no lab picture (a title or the geometry).', hostGone: 'Sync was switched off on the computer.', noRoom: 'The link has no valid sync room. Switch "Sync to phone" on again on the computer and scan the new code.',
+    banner: (cue, title, t) => `Film frame · ${cue} ${title} · ${t}`, films: {story: 'Story', concise: 'Concise', advanced: 'Advanced', lab: 'Lab walkthrough'},
+  },
+  qrGuide: {
+    title: 'Learn with your phone: three QR codes',
+    intro: 'You can follow this lesson on a computer alone, or keep a phone beside it as a lab bench you can change at any moment. Every code is made on this page; the three uses below are independent, so pick what you need.',
+    steps: [
+      {k: 'course', where: '#films', title: '1 · The lesson on your phone', text: 'The code under the Films section. Scan it and the phone opens the same lesson in its phone layout, at the films.'},
+      {k: 'sync', where: '#films', title: '2 · A phone bench that follows the film', text: 'The "Sync the lab" card under the player. Switch on "Sync to phone" and scan the code: the phone becomes a lab bench, and whatever frame the film on the computer is showing, the phone shows that frame\'s table, terminals and verdicts. From the phone you can play, pause and jump between chapters; editing the table on the phone stops following until you tap "Follow the film". Switch it off when you are done.'},
+      {k: 'lab', where: '#lab', title: '3 · Take the current lab state with you', text: 'The code in the Lab section. It holds the table, the step and the selected terminal as they are now; scan it and the phone gets the same state and carries on without the computer. After further edits press "Update the code".'},
+    ],
+    tip: 'If a code cannot be scanned, every card can also copy or share its link. The phone layout can also be chosen with "Layout" at the top right.',
+    go: 'Go there',
+  },
   qr: {
     courseTitle: 'Watch on your phone', courseText: 'Scan to open the same lesson on a phone (phone layout, this language, straight to the films).',
     labTitle: 'Send this lab state to your phone', labText: 'The code carries the table and progress as they are now (no server involved). Scan it and carry on on the phone.',

@@ -77,9 +77,13 @@ export function createPlayer(root, {fixtures, films, text, lang, lab, checkpoint
     const t = frameTime(f, FPS);
     return {f, t, film: cur.film.id, vlang: cur.vlang, state: stateAt(t, fixtures, cur.script, cur.clock, {walk: cur.walk})};
   };
+  const listeners = new Set();
+  const onUpdate = f => { listeners.add(f); return () => listeners.delete(f); };
+  const chaptersOf = () => cur ? cur.clock.segments.map((s, i) => ({cue: s.id, t: +s.start.toFixed(2), title: cur.script.cues[i].title[lang]})) : [];
   function update() {
     const c = current();
     if (!c) return;
+    listeners.forEach(f => f(c));
     ck?.tick(video.currentTime || 0);
     const sel = $('capsel').value;
     $('cap').textContent = sel !== 'off' && c.state.caption ? c.state.caption[sel] : '';
@@ -130,5 +134,5 @@ export function createPlayer(root, {fixtures, films, text, lang, lab, checkpoint
     }
   });
   const ready = load(films[0].id, lang);
-  return {video, current, load, ready, checkpoints: ck};
+  return {video, current, load, ready, checkpoints: ck, onUpdate, chaptersOf};
 }

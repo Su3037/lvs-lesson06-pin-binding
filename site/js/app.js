@@ -12,6 +12,9 @@ import {CHECKPOINTS, createTryMount} from './tryit.js';
 import {CHALLENGES, grade} from './grade.js';
 import {encodeState, decodeState, courseUrl, labUrl} from './snapshot.js';
 import {createQrCard} from './qrcard.js';
+import {labHandoff} from './timeline.js';
+import {makeRoom, syncUrl, roomFromHash, createSyncHost, checkMessage, SYNC_VERSION} from './phone-sync.js';
+import {connect as connectSync} from './sync/sync.js';
 
 const params = new URLSearchParams(location.search);
 const lang = params.get('lang') === 'en' ? 'en' : 'zh';
@@ -32,7 +35,8 @@ const BASE = location.protocol.startsWith('http') && !/^(localhost|127\.|\[::1\]
 
 // ---------- view mode: auto (by width) / phone / desktop; "lab" = the phone-only lab opened from QR B ----------
 const viewParam = params.get('view');
-const phoneLab = viewParam === 'lab';
+const syncPhone = viewParam === 'sync';
+const phoneLab = viewParam === 'lab' || syncPhone;
 let viewMode = ['mobile', 'desktop', 'auto'].includes(viewParam) ? viewParam : phoneLab ? 'mobile' : (store.get('view', 'auto') || 'auto');
 const narrow = matchMedia('(max-width: 760px)');
 function applyView() {
@@ -305,6 +309,74 @@ function wireLabQr(lab) {
   return card;
 }
 
+
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+/** Beside the player: the on/off switch, the sync QR code and the connection status. Off by default. */
+function wireSyncHost(root, player) {
+  root.innerHTML = `<div class="sync-head"><h3>${E(T.sync.title)}</h3><label class="switch"><input type="checkbox" data-k="sync-on"> ${E(T.sync.toggle)}</label></div><p class="sync-text">${E(T.sync.text)}</p><p class="sync-status" data-k="sync-status" aria-live="polite">${E(T.sync.off)}</p><div data-k="sync-qr" hidden></div>`;
+  const $ = k => root.querySelector(`[data-k="${k}"]`);
+  let session = null, card = null, room = null;
+  const status = (txt, cls = '') => { $('sync-status').textContent = txt; $('sync-status').className = `sync-status ${cls}`; };
+  function start() {
+    room = makeRoom();
+    const tr = connectSync(room, 'host');
+    tr.onStatus(st => { if (st === 'open') status(T.sync.waiting); else if (st === 'closed') status(T.sync.closed); else if (st === 'error') status(T.sync.error, 'bad'); });
+    session = createSyncHost(player, tr, {labHandoff, chaptersOf: player.chaptersOf, onPeer: () => status(T.sync.connected, 'ok')});
+    $('sync-qr').hidden = false;
+    card ??= createQrCard($('sync-qr'), {title: T.sync.toggle, text: '', ui: T.qr, file: 'lvs06-sync.png', id: 'qr-sync', getUrl: () => ({ok: true, url: syncUrl(BASE, lang, room)})});
+    card.refresh();
+    status(T.sync.waiting);
+  }
+  function stop() { session?.close(); session = null; room = null; $('sync-qr').hidden = true; status(T.sync.off); }
+  $('sync-on').addEventListener('change', e => (e.target.checked ? start() : stop()));
+  window.addEventListener('pagehide', () => session?.close());
+  return {start, stop, room: () => room, url: () => (room ? syncUrl(BASE, lang, room) : null), on: () => Boolean(session)};
+}
+
+/** The phone: follow the film's frame in the lab; send play / pause / chapter commands back. */
+function wireSyncPhone(root, lab) {
+  const room = roomFromHash(location.hash);
+  if (!room) { root.innerHTML = `<p class="follow-msg bad">${E(T.sync.noRoom)}</p>`; return {edited() {}, state: () => null}; }
+  root.innerHTML = `<p class="follow-status" data-k="fs" aria-live="polite">…</p>
+    <div class="follow-now"><b data-k="fnow"></b><span data-k="fcap"></span></div>
+    <div class="follow-ctl"><button type="button" class="btn small" data-c="prev">⏮ ${E(T.sync.prev)}</button><button type="button" class="btn primary" data-c="toggle">${E(T.sync.play)}</button><button type="button" class="btn small" data-c="next">${E(T.sync.next)} ⏭</button></div>
+    <label class="switch follow-switch"><input type="checkbox" data-k="ffollow" checked> ${E(T.sync.follow)}</label><p class="follow-msg" data-k="fmsg"></p>`;
+  const $ = k => root.querySelector(`[data-k="${k}"]`);
+  const tr = connectSync(room, 'phone');
+  let last = null, loading = false, labKey = '';
+  const send = m => tr.send({v: SYNC_VERSION, k: 'cmd', ...m});
+  tr.onStatus(st => { $('fs').textContent = st === 'open' ? T.sync.waiting : st === 'closed' ? T.sync.closed : st === 'error' ? T.sync.error : '…'; if (st === 'open') tr.send({v: SYNC_VERSION, k: 'hello'}); });
+  tr.onMessage(raw => {
+    const m = checkMessage(raw, 'host');
+    if (!m) return;
+    if (m.k === 'bye') { $('fs').textContent = T.sync.hostGone; return; }
+    last = m;
+    $('fs').textContent = T.sync.following;
+    $('fnow').textContent = `${T.sync.films[m.film]} · ${m.title} · ${mmss(m.t)} / ${mmss(m.dur)}`;
+    $('fcap').textContent = m.caption ? (m.caption[lang] || m.caption[m.vlang] || '') : '';
+    root.querySelector('[data-c="toggle"]').textContent = m.playing ? T.sync.pause : T.sync.play;
+    if (!$('ffollow').checked) return;
+    if (!m.lab) { $('fmsg').textContent = T.sync.noLab; return; }
+    $('fmsg').textContent = '';
+    const key = JSON.stringify(m.lab);
+    if (key === labKey) return;
+    labKey = key; loading = true;
+    lab.load(m.lab, {banner: T.sync.banner(m.cue, m.title, mmss(m.t))});
+    loading = false;
+  });
+  root.addEventListener('click', e => {
+    const c = e.target.closest('[data-c]')?.dataset.c;
+    if (c === 'toggle') send({cmd: last?.playing ? 'pause' : 'play'});
+    else if (c === 'prev' || c === 'next') send({cmd: 'chapter', dir: c === 'next' ? 1 : -1});
+  });
+  $('ffollow').addEventListener('change', e => { if (e.target.checked) { labKey = ''; $('fmsg').textContent = ''; tr.send({v: SYNC_VERSION, k: 'hello'}); } });
+  return {
+    edited() { if (loading || !$('ffollow').checked) return; $('ffollow').checked = false; $('fmsg').textContent = T.sync.paused; },
+    state: () => last, transport: tr,
+  };
+}
+
 async function main() {
   const app = document.getElementById('app');
   app.textContent = T.loading;
@@ -318,6 +390,17 @@ async function main() {
     <nav class="topnav" aria-label="${zh ? '页面' : 'Page'}"><a href="#films">${E(T.nav[1][1])}</a><a href="#lab">${E(T.nav[4][1])}</a><a href="#challenges">${E(T.nav[5][1])}</a><a href="${REPO}">GitHub</a></nav>
     ${viewSwitch()}
     <div class="lang-switch" role="group" aria-label="Language">${zh ? `<span aria-current="true" lang="zh-CN">中文</span><a href="${langHref('en')}" lang="en" data-lang-switch>EN</a>` : `<a href="${langHref('zh')}" lang="zh-CN" data-lang-switch>中文</a><span aria-current="true" lang="en">EN</span>`}</div></div></header>`;
+
+  if (syncPhone) {
+    app.innerHTML = `${top}<main id="main">${sec('lab', '05', `${E(T.sync.phoneTitle)} · ${E(T.title)}`, `<a href="./?view=mobile&lang=${lang}#films">${E(T.qr.fullCourse)}</a>`, '<div data-k="follow" class="follow-bar"></div><div data-k="lab" class="lab"></div>', 'dark')}</main>`;
+    const lab = createLab(app.querySelector('[data-k="lab"]'), {fixtures, lang, onChange: () => phone.edited()});
+    window.zLab = lab;
+    const phone = wireSyncPhone(app.querySelector('[data-k="follow"]'), lab);
+    window.zSyncPhone = phone;
+    wireViewSwitch(app);
+    window.appReady = true;
+    return;
+  }
 
   if (phoneLab) {
     // QR B: only the lab, touch-first, with the state from the link. The full course is one tap away.
@@ -335,10 +418,11 @@ async function main() {
   <nav class="module-nav" aria-label="${zh ? '本课各部分' : 'Sections'}"><div class="wrap">${T.nav.map(([id, l, n]) => `<a href="#${id}"><span>${n}</span>${E(l)}</a>`).join('')}</div></nav>
   <main id="main">
   <header class="mod-hero"><div class="wrap"><div><p class="eyebrow">${E(T.eyebrow)}</p><h1>${E(T.title)}</h1><p class="sub">${T.heroSub}</p><p class="byline">${E(T.meta)}</p></div>
-    <aside class="factbox"><dl>${T.facts.map(([k, v]) => `<dt>${E(k)}</dt><dd>${E(v)}</dd>`).join('')}</dl></aside></div></header>
+    <aside class="factbox"><dl>${T.facts.map(([k, v]) => `<dt>${E(k)}</dt><dd>${E(v)}</dd>`).join('')}</dl></aside></div>
+    <div class="wrap qr-guide" id="phone-guide"><h2>${E(T.qrGuide.title)}</h2><p>${E(T.qrGuide.intro)}</p><ol>${T.qrGuide.steps.map(st => `<li data-k="guide-${st.k}"><b>${E(st.title)}</b><p>${E(st.text)}</p><a href="${st.where}">${E(T.qrGuide.go)} →</a></li>`).join('')}</ol><p class="qr-guide-tip">${E(T.qrGuide.tip)}</p></div></header>
   ${sec('goals', '01', T.outcomesTitle, '', `<div class="grid-2"><div><ol class="objectives">${T.outcomes.map(o => `<li>${o}</li>`).join('')}</ol></div>
     <div><h3>${T.problemTitle}</h3><div class="problem">${T.problem.map(([k, v]) => `<div><b>${E(k)}</b><p>${E(v)}</p></div>`).join('')}</div></div></div>`)}
-  ${sec('films', '02', T.filmsTitle, T.filmsIntro, '<div data-k="player"></div><div class="qr-row"><div data-k="qr-course" id="qr-course"></div></div>', 'dark')}
+  ${sec('films', '02', T.filmsTitle, T.filmsIntro, '<div data-k="player"></div><div class="qr-row two"><div data-k="sync" id="sync" class="sync-host"></div><div data-k="qr-course" id="qr-course"></div></div>', 'dark')}
   ${sec('lesson', '03', T.lessonTitle, '', `<div class="lesson-layout"><nav class="lesson-toc">${T.parts.map(([id, t], i) => `<a href="#${id}"><span>03.${i + 1}</span>${E(t)}</a>`).join('')}</nav>
     <div class="prose wide">${T.parts.map(([id, t], i) => `<div class="lesson-part" id="${id}"><span class="part-no">03.${i + 1}</span><h3>${t}</h3>${partBody(id, fixtures)}</div>`).join('')}</div></div>`)}
   ${sec('slides', '04', T.slidesTitle, `${T.slidesIntro} <a href="slides/lvs06-slides.${lang}.pdf">${T.slidesPdf}</a> · <a href="slides/lvs06-slides.${lang}.pptx">${T.slidesPptx}</a>`,
@@ -365,6 +449,7 @@ async function main() {
   window.zLab = lab; window.zLabQr = labQr; // exposed for the browser tests
   window.zCourseQr = createQrCard(app.querySelector('[data-k="qr-course"]'), {title: T.qr.courseTitle, text: T.qr.courseText, ui: T.qr, file: 'lvs06-course.png', id: 'qr-course', getUrl: () => ({ok: true, url: courseUrl(BASE, lang)})});
   window.zPlayer = createPlayer(app.querySelector('[data-k="player"]'), {fixtures, films, text: T, lang, lab, checkpoints: {defs: CHECKPOINTS, mountTry: createTryMount(fixtures), storeKey: KEY}});
+  window.zSyncHost = wireSyncHost(app.querySelector('[data-k="sync"]'), window.zPlayer);
   wireChallenges(app.querySelector('#challenges'), fixtures, lab);
   wireQuiz(app.querySelector('#quiz'));
   wireSlides(app.querySelector('#slides'), slidesManifest);
@@ -374,7 +459,7 @@ async function main() {
     store.set('lab', lab.save());
     const c = window.zPlayer.current();
     if (c) store.set('film', {film: c.film, vlang: c.vlang, t: c.t, cue: c.state.cueId});
-    const nearest = [...document.querySelectorAll('section.section')].find(s => s.getBoundingClientRect().bottom > 80);
+    const nearest = [...document.querySelectorAll('section.section')].find(s => s.getBoundingClientRect().bottom > 260);
     if (nearest) a.href = `${a.getAttribute('href').split('#')[0]}#${nearest.id}`;
   }));
   const viz = pyViz(app.querySelector('[data-k="pyviz"]'), fixtures);

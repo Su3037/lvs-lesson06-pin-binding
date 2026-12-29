@@ -13,6 +13,8 @@
 | Module structure and the `tiny_lvs` inverter example | `fixtures/source-tiny_lvs.json`, `exercises/python/fixtures/tiny_lvs.json` (unchanged copies), `fixtures/lvs-fixtures.json` → `source` | CC BY 4.0, credited, modified | yongfu-li/eda-learning @ `003bcd4`, `courses/learn_lvs/module02-03-pin-binding` (see `docs/source-audit.md`) |
 | Source snapshot for comparison tests: `solvers.py`, `lvsutil.py`, `tiny_lvs.json` | `tools/source-snapshot/` (unchanged, used only by tests and `tools/py_compare.py`, not shipped on the site) | CC BY 4.0, credited, unmodified | same commit |
 | QR encoder: qrcode-generator 2.0.4, Kazuhiko Arase | `site/vendor/qrcode-generator/qrcode.mjs` (licence beside it) | MIT | npm `qrcode-generator@2.0.4`. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED |
+| Phone sync channel `site/js/sync/sync.js`, `site/js/sync/mqtt-ws.js` and `tests/helpers/mini-broker.mjs` | copied unchanged from the author's DRC lesson (Su3037/drc-lesson04-spacing, `sync.js` @ `115f9a3`, the rest @ `9ae54aa`) | MIT | at run time the browser connects to the public MQTT brokers broker.hivemq.com, broker.emqx.io and test.mosquitto.org (only while "Sync to phone" is on); messages are end-to-end encrypted |
+| ws 8 (dev only, local test broker) | `package.json` | MIT | npm |
 | jsQR 1.4.0 and pngjs 7 (dev only, decoding the rendered QR codes in tests) | `package.json` | Apache-2.0 / MIT | npm |
 | pytest, hypothesis, python-pptx, pypdf, numpy (dev only) | `requirements-dev.txt` | MIT / MPL-2.0 / BSD | PyPI |
 | Render-contract idea | `scripts/render.mjs`, `site/render.html` | MIT (see `NOTICE.md`) | GateUltra/vlsi-course-director @ `dca1c25` |
