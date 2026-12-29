@@ -345,7 +345,10 @@ function wireSyncPhone(root, lab) {
   const $ = k => root.querySelector(`[data-k="${k}"]`);
   const tr = connectSync(room, 'phone');
   let last = null, loading = false, labKey = '';
-  const send = m => tr.send({v: SYNC_VERSION, k: 'cmd', ...m});
+  // QoS 0 brokers can drop a message: each command goes out twice with one id (the computer runs it once), and
+  // 'hello' repeats until the first state arrives.
+  const send = m => { const id = Math.random().toString(36).slice(2, 12); const msg = {v: SYNC_VERSION, k: 'cmd', id, ...m}; tr.send(msg); setTimeout(() => tr.send(msg), 300); };
+  const helloTimer = setInterval(() => { if (!last) tr.send({v: SYNC_VERSION, k: 'hello'}); else clearInterval(helloTimer); }, 2000);
   tr.onStatus(st => { $('fs').textContent = st === 'open' ? T.sync.waiting : st === 'closed' ? T.sync.closed : st === 'error' ? T.sync.error : '…'; if (st === 'open') tr.send({v: SYNC_VERSION, k: 'hello'}); });
   tr.onMessage(raw => {
     const m = checkMessage(raw, 'host');

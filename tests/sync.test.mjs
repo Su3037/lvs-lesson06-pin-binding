@@ -30,7 +30,8 @@ test('host state messages are validated field by field', () => {
 test('phone commands are limited to play, pause, seek, chapter and film', () => {
   const ok = [{cmd: 'play'}, {cmd: 'pause'}, {cmd: 'seek', t: 12}, {cmd: 'chapter', dir: -1}, {cmd: 'film', film: 'lab'}];
   for (const c of ok) assert.ok(checkMessage({v: SYNC_VERSION, k: 'cmd', ...c}, 'phone'), JSON.stringify(c));
-  const bad = [{cmd: 'eval'}, {cmd: 'seek', t: 'x'}, {cmd: 'chapter', dir: 5}, {cmd: 'film', film: 'x'}];
+  const bad = [{cmd: 'eval'}, {cmd: 'seek', t: 'x'}, {cmd: 'chapter', dir: 5}, {cmd: 'film', film: 'x'}, {cmd: 'play', id: '<script>'}];
+  assert.ok(checkMessage({v: SYNC_VERSION, k: 'cmd', cmd: 'play', id: 'abc123'}, 'phone'));
   for (const c of bad) assert.equal(checkMessage({v: SYNC_VERSION, k: 'cmd', ...c}, 'phone'), null, JSON.stringify(c));
   assert.equal(checkMessage({v: SYNC_VERSION, k: 'cmd', cmd: 'play'}, 'host'), null, 'the host side ignores commands');
 });

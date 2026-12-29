@@ -45,6 +45,7 @@ export function checkMessage(m, from) {
   if (from === 'host' && m.k === 'bye') return m;
   if (from === 'phone' && m.k === 'hello') return m;
   if (from === 'phone' && m.k === 'cmd') {
+    if (m.id !== undefined && !(typeof m.id === 'string' && /^[A-Za-z0-9]{1,24}$/.test(m.id))) return null;
     if (m.cmd === 'play' || m.cmd === 'pause') return m;
     if (m.cmd === 'seek' && num(m.t, 0, 36000)) return m;
     if (m.cmd === 'chapter' && (m.dir === 1 || m.dir === -1)) return m;
@@ -60,6 +61,7 @@ export function checkMessage(m, from) {
  */
 export function createSyncHost(player, transport, {labHandoff, chaptersOf, onPeer} = {}) {
   let last = 0, lastKey = '', peer = false, timer = 0;
+  const doneIds = [];
   const v = player.video;
   function snapshot() {
     const c = player.current();
@@ -83,6 +85,8 @@ export function createSyncHost(player, transport, {labHandoff, chaptersOf, onPee
   transport.onMessage(raw => {
     const m = checkMessage(raw, 'phone');
     if (!m) return;
+    // The phone sends each command twice (QoS 0 brokers can drop one); run it once.
+    if (m.id) { if (doneIds.includes(m.id)) return; doneIds.push(m.id); if (doneIds.length > 32) doneIds.shift(); }
     if (!peer) { peer = true; onPeer?.(true); }
     if (m.k === 'hello') { publish(true); return; }
     if (m.cmd === 'play') v.play().catch(() => {});

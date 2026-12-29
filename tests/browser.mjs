@@ -190,12 +190,12 @@ try {
       await h.check('[data-k="sync-on"]');
       const url = await h.evaluate(() => window.zSyncHost.url());
       const p = await pc.newPage(); await p.goto(url); await ready(p);
-      await h.waitForFunction(() => /connected/i.test(document.querySelector('[data-k="sync-status"]').textContent), null, {timeout: 30000});
+      await h.waitForFunction(() => /connected/i.test(document.querySelector('[data-k="sync-status"]').textContent), null, {timeout: 30000}).catch(() => { throw new Error('host never saw the phone'); });
       await h.evaluate(async () => { await window.zPlayer.load('advanced', 'en'); const v = window.zPlayer.video; if (v.readyState < 1) await new Promise(r => v.addEventListener('loadedmetadata', r, {once: true})); await new Promise(r => { v.addEventListener('seeked', r, {once: true}); v.currentTime = 30; }); });
-      await p.waitForFunction(() => /Advanced/.test(document.querySelector('.follow-now b').textContent), null, {timeout: 30000});
+      await p.waitForFunction(() => /Advanced/.test(document.querySelector('.follow-now b').textContent), null, {timeout: 30000}).catch(() => { throw new Error('phone never showed the film'); });
       const t0 = await h.evaluate(() => window.zPlayer.video.currentTime);
       await p.click('[data-c="next"]');
-      await h.waitForFunction(t => window.zPlayer.video.currentTime > t + 0.5, t0, {timeout: 30000});
+      await h.waitForFunction(t => window.zPlayer.video.currentTime > t + 0.5, t0, {timeout: 30000}).catch(() => { throw new Error('next chapter from the phone did not move the video'); });
     } finally { await hc.close(); await pc.close(); }
   });
   await check('language switch keeps the reader in the same section', async () => {
